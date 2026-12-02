@@ -1,22 +1,28 @@
 {
- "0": [
-  "und",
-  "ich",
-  "die",
-  "der",
-  "jeg",
-  "den",
-  "og",
-  "zu"
- ],
- "1": [
-  "the",
-  "and",
-  "to",
-  "of",
-  "you",
-  "is",
-  "it",
-  "in"
- ]
+ "0": {
+  "size": 4700,
+  "terms": [
+   "und",
+   "ich",
+   "die",
+   "der",
+   "jeg",
+   "den",
+   "og",
+   "zu"
+  ]
+ },
+ "1": {
+  "size": 5181,
+  "terms": [
+   "the",
+   "and",
+   "to",
+   "of",
+   "you",
+   "is",
+   "it",
+   "in"
+  ]
+ }
 }

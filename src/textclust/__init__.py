@@ -1,1 +1,1 @@
-"""DBSCAN and OPTICS on the course text corpora."""
+"""DBSCAN und OPTICS auf den Textkorpora des Seminars."""

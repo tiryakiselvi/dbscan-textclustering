@@ -1,12 +1,15 @@
 {
- "0": [
-  "he",
-  "his",
-  "this movie",
-  "they",
-  "an",
-  "like",
-  "so",
-  "by"
- ]
+ "0": {
+  "size": 9935,
+  "terms": [
+   "he",
+   "his",
+   "this movie",
+   "they",
+   "an",
+   "like",
+   "so",
+   "by"
+  ]
+ }
 }

@@ -1,8 +1,8 @@
-"""Write the sampled texts to one JSONL file for the Colab notebook.
+"""Schreibt die Texte der Stichproben in eine JSONL-Datei für das Colab-Notebook.
 
-Each line holds one corpus: its texts in sample order and the cache file name
-that run_experiments.py will look for. Colab therefore needs neither the
-repository nor the full course data, only this file.
+Jede Zeile enthält ein Korpus: seine Texte in der Reihenfolge der Stichprobe und den
+Namen der Cache-Datei, die run_experiments.py später sucht. Colab braucht deshalb
+weder das Repository noch die vollständigen Kursdaten, nur diese Datei.
 
     python scripts/export_for_colab.py  ->  cache/colab_input.jsonl
 """
@@ -31,4 +31,4 @@ with open(out, "w", encoding="utf-8") as f:
                             "max_seq_length": cfg["embedding"]["max_seq_length"],
                             "texts": corpus.texts}, ensure_ascii=False) + "\n")
         print(name, len(corpus.texts), cache_file)
-print("written", out, f"{out.stat().st_size / 1e6:.1f} MB")
+print("geschrieben:", out, f"{out.stat().st_size / 1e6:.1f} MB")

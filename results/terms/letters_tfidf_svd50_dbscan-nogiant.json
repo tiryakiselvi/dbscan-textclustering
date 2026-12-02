@@ -1,32 +1,41 @@
 {
- "0": [
-  "und",
-  "ich",
-  "die",
-  "der",
-  "jeg",
-  "den",
-  "og",
-  "zu"
- ],
- "1": [
-  "the",
-  "and",
-  "to",
-  "of",
-  "you",
-  "is",
-  "it",
-  "in"
- ],
- "2": [
-  "virginia",
-  "virginia woolf",
-  "woolf",
-  "yours",
-  "sincerely virginia",
-  "sincerely",
-  "yours sincerely",
-  "you"
- ]
+ "0": {
+  "size": 4684,
+  "terms": [
+   "und",
+   "ich",
+   "die",
+   "der",
+   "jeg",
+   "den",
+   "og",
+   "zu"
+  ]
+ },
+ "1": {
+  "size": 4961,
+  "terms": [
+   "the",
+   "and",
+   "to",
+   "of",
+   "you",
+   "is",
+   "it",
+   "in"
+  ]
+ },
+ "2": {
+  "size": 90,
+  "terms": [
+   "virginia",
+   "virginia woolf",
+   "woolf",
+   "yours",
+   "sincerely virginia",
+   "sincerely",
+   "yours sincerely",
+   "you"
+  ]
+ }
 }

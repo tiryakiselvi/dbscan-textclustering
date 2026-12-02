@@ -1,0 +1,36 @@
+{
+  "model": "intfloat/multilingual-e5-base",
+  "device": "cpu",
+  "gpu": null,
+  "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "python": "3.11.9",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.25.0",
+  "sentence-transformers": "6.3.0",
+  "corpora": {
+    "letters": {
+      "shape": [
+        10000,
+        768
+      ],
+      "seconds": 885.7,
+      "truncated": 0
+    },
+    "news": {
+      "shape": [
+        10000,
+        768
+      ],
+      "seconds": 596.9,
+      "truncated": 0
+    },
+    "imdb": {
+      "shape": [
+        10000,
+        768
+      ],
+      "seconds": 9157.9,
+      "truncated": 1594
+    }
+  }
+}

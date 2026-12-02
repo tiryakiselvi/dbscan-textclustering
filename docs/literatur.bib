@@ -1,0 +1,203 @@
+% Literatur zum Referat "DBSCAN auf Texten"
+% Gruppiert nach Funktion: Verfahren, Evaluation, Repräsentation, Software, Kursmaterial.
+
+% ---------- Verfahren ----------
+
+@inproceedings{ester1996dbscan,
+  author    = {Ester, Martin and Kriegel, Hans-Peter and Sander, J{\"o}rg and Xu, Xiaowei},
+  title     = {A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise},
+  booktitle = {Proceedings of the Second International Conference on Knowledge Discovery and Data Mining (KDD-96)},
+  pages     = {226--231},
+  year      = {1996},
+  publisher = {AAAI Press}
+}
+
+@inproceedings{ankerst1999optics,
+  author    = {Ankerst, Mihael and Breunig, Markus M. and Kriegel, Hans-Peter and Sander, J{\"o}rg},
+  title     = {{OPTICS}: Ordering Points To Identify the Clustering Structure},
+  booktitle = {Proceedings of the 1999 ACM SIGMOD International Conference on Management of Data},
+  pages     = {49--60},
+  year      = {1999},
+  doi       = {10.1145/304182.304187}
+}
+
+@article{schubert2017dbscan,
+  author  = {Schubert, Erich and Sander, J{\"o}rg and Ester, Martin and Kriegel, Hans-Peter and Xu, Xiaowei},
+  title   = {{DBSCAN} Revisited, Revisited: Why and How You Should (Still) Use {DBSCAN}},
+  journal = {ACM Transactions on Database Systems},
+  volume  = {42},
+  number  = {3},
+  pages   = {19:1--19:21},
+  year    = {2017},
+  doi     = {10.1145/3068335}
+}
+
+@inproceedings{campello2013hdbscan,
+  author    = {Campello, Ricardo J. G. B. and Moulavi, Davoud and Sander, J{\"o}rg},
+  title     = {Density-Based Clustering Based on Hierarchical Density Estimates},
+  booktitle = {Advances in Knowledge Discovery and Data Mining (PAKDD 2013)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {7819},
+  pages     = {160--172},
+  year      = {2013},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-642-37456-2_14}
+}
+
+@article{mcinnes2017hdbscan,
+  author  = {McInnes, Leland and Healy, John and Astels, Steve},
+  title   = {hdbscan: Hierarchical Density Based Clustering},
+  journal = {Journal of Open Source Software},
+  volume  = {2},
+  number  = {11},
+  pages   = {205},
+  year    = {2017},
+  doi     = {10.21105/joss.00205}
+}
+
+@inproceedings{arthur2007kmeanspp,
+  author    = {Arthur, David and Vassilvitskii, Sergei},
+  title     = {k-means++: The Advantages of Careful Seeding},
+  booktitle = {Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)},
+  pages     = {1027--1035},
+  year      = {2007}
+}
+
+@inproceedings{beyer1999nearest,
+  author    = {Beyer, Kevin and Goldstein, Jonathan and Ramakrishnan, Raghu and Shaft, Uri},
+  title     = {When Is ``Nearest Neighbor'' Meaningful?},
+  booktitle = {Database Theory -- ICDT'99},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {1540},
+  pages     = {217--235},
+  year      = {1999},
+  publisher = {Springer}
+}
+
+% ---------- Evaluation ----------
+
+@article{rousseeuw1987silhouettes,
+  author  = {Rousseeuw, Peter J.},
+  title   = {Silhouettes: A Graphical Aid to the Interpretation and Validation of Cluster Analysis},
+  journal = {Journal of Computational and Applied Mathematics},
+  volume  = {20},
+  pages   = {53--65},
+  year    = {1987},
+  doi     = {10.1016/0377-0427(87)90125-7}
+}
+
+@article{hubert1985comparing,
+  author  = {Hubert, Lawrence and Arabie, Phipps},
+  title   = {Comparing Partitions},
+  journal = {Journal of Classification},
+  volume  = {2},
+  number  = {1},
+  pages   = {193--218},
+  year    = {1985},
+  doi     = {10.1007/BF01908075}
+}
+
+@article{vinh2010information,
+  author  = {Vinh, Nguyen Xuan and Epps, Julien and Bailey, James},
+  title   = {Information Theoretic Measures for Clusterings Comparison: Variants, Properties, Normalization and Correction for Chance},
+  journal = {Journal of Machine Learning Research},
+  volume  = {11},
+  pages   = {2837--2854},
+  year    = {2010}
+}
+
+@inproceedings{rosenberg2007vmeasure,
+  author    = {Rosenberg, Andrew and Hirschberg, Julia},
+  title     = {V-Measure: A Conditional Entropy-Based External Cluster Evaluation Measure},
+  booktitle = {Proceedings of EMNLP-CoNLL 2007},
+  pages     = {410--420},
+  year      = {2007}
+}
+
+@inproceedings{moulavi2014dbcv,
+  author    = {Moulavi, Davoud and Jaskowiak, Pablo A. and Campello, Ricardo J. G. B. and Zimek, Arthur and Sander, J{\"o}rg},
+  title     = {Density-Based Clustering Validation},
+  booktitle = {Proceedings of the 2014 SIAM International Conference on Data Mining},
+  pages     = {839--847},
+  year      = {2014},
+  doi       = {10.1137/1.9781611973440.96}
+}
+
+@book{manning2008introduction,
+  author    = {Manning, Christopher D. and Raghavan, Prabhakar and Sch{\"u}tze, Hinrich},
+  title     = {Introduction to Information Retrieval},
+  publisher = {Cambridge University Press},
+  year      = {2008}
+}
+
+% ---------- Textrepräsentation ----------
+
+@article{deerwester1990lsa,
+  author  = {Deerwester, Scott and Dumais, Susan T. and Furnas, George W. and Landauer, Thomas K. and Harshman, Richard},
+  title   = {Indexing by Latent Semantic Analysis},
+  journal = {Journal of the American Society for Information Science},
+  volume  = {41},
+  number  = {6},
+  pages   = {391--407},
+  year    = {1990}
+}
+
+@inproceedings{reimers2019sentencebert,
+  author    = {Reimers, Nils and Gurevych, Iryna},
+  title     = {Sentence-{BERT}: Sentence Embeddings using Siamese {BERT}-Networks},
+  booktitle = {Proceedings of EMNLP-IJCNLP 2019},
+  pages     = {3982--3992},
+  year      = {2019},
+  doi       = {10.18653/v1/D19-1410}
+}
+
+@misc{wang2024multilinguale5,
+  author        = {Wang, Liang and Yang, Nan and Huang, Xiaolong and Yang, Linjun and Majumder, Rangan and Wei, Furu},
+  title         = {Multilingual {E5} Text Embeddings: A Technical Report},
+  year          = {2024},
+  eprint        = {2402.05672},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{muennighoff2023mteb,
+  author    = {Muennighoff, Niklas and Tazi, Nouamane and Magne, Lo{\"i}c and Reimers, Nils},
+  title     = {{MTEB}: Massive Text Embedding Benchmark},
+  booktitle = {Proceedings of EACL 2023},
+  pages     = {2014--2037},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.eacl-main.148}
+}
+
+@inproceedings{enevoldsen2025mmteb,
+  author    = {Enevoldsen, Kenneth and others},
+  title     = {{MMTEB}: Massive Multilingual Text Embedding Benchmark},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025}
+}
+
+% ---------- Software ----------
+
+@article{pedregosa2011sklearn,
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, {\'E}douard},
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+
+% ---------- Kursmaterial ----------
+
+@misc{langer2025evaluierung,
+  author       = {Langer, Stefan},
+  title        = {Evaluierung},
+  howpublished = {Folien zum Hauptseminar Klassifikation und Clustering, CIS, LMU M{\"u}nchen},
+  year         = {2025}
+}
+
+@misc{debebe2025dbscan,
+  author       = {Debebe, Salem and Freund, Antonia and Straub, Vanessa},
+  title        = {Density Based Clustering: {DBSCAN} and {OPTICS} algorithms},
+  howpublished = {Referat im Hauptseminar Klassifikation und Clustering, CIS, LMU M{\"u}nchen, 15.12.2025},
+  year         = {2025}
+}

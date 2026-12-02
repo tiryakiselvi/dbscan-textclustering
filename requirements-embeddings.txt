@@ -1,0 +1,5 @@
+# Nur für die Berechnung der Sentence-Embeddings nötig (scripts/compute_embeddings.py).
+# Die tatsächlich verwendeten Versionen stehen in cache/embedding_log.json und
+# results/environment/embeddings.json.
+torch>=2.2
+sentence-transformers>=3.0

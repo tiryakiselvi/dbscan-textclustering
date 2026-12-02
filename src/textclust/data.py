@@ -1,7 +1,7 @@
-"""Loading, validation and sampling of the three course corpora.
+"""Laden, Prüfen und Stichprobenziehung für die drei Kurskorpora.
 
-All files are JSONL (one JSON object per line), including the letter files
-that carry a .json extension.
+Alle Dateien sind JSONL (ein JSON-Objekt pro Zeile), auch die Briefdateien
+mit der Endung .json.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import numpy as np
 @dataclass(frozen=True)
 class CorpusSpec:
     name: str
-    path: str  # relative to the data directory
+    path: str  # relativ zum Datenordner
     text_fields: tuple[str, ...]
     label_fields: tuple[str, ...]
     expected_size: int
@@ -74,7 +74,7 @@ def read_jsonl(path: Path) -> list[dict]:
             try:
                 records.append(json.loads(line))
             except json.JSONDecodeError as err:
-                raise ValueError(f"{path}:{line_no}: invalid JSON ({err})") from err
+                raise ValueError(f"{path}:{line_no}: ungültiges JSON ({err})") from err
     return records
 
 
@@ -89,24 +89,24 @@ def build_text(record: dict, fields: tuple[str, ...]) -> str:
 
 
 def validate(records: list[dict], spec: CorpusSpec) -> dict:
-    """Check schema and label distribution against the data manifest.
+    """Schema und Labelverteilung mit dem Datenmanifest abgleichen.
 
-    Returns a small report; raises if something is clearly wrong.
+    Gibt einen kurzen Bericht zurück und bricht ab, wenn etwas eindeutig nicht stimmt.
     """
     if len(records) != spec.expected_size:
-        raise ValueError(f"{spec.name}: expected {spec.expected_size} records, got {len(records)}")
+        raise ValueError(f"{spec.name}: {spec.expected_size} Datensätze erwartet, {len(records)} gefunden")
 
     required = set(spec.text_fields) | set(spec.label_fields)
     missing = Counter(f for r in records for f in required if f not in r)
     if missing:
-        raise ValueError(f"{spec.name}: missing fields {dict(missing)}")
+        raise ValueError(f"{spec.name}: fehlende Felder {dict(missing)}")
 
     report = {"corpus": spec.name, "n_records": len(records), "labels": {}}
     for label in spec.label_fields:
         counts = Counter(r[label] for r in records)
         expected = spec.expected_classes.get(label)
         if expected is not None and len(counts) != expected:
-            raise ValueError(f"{spec.name}: expected {expected} values for '{label}', got {len(counts)}")
+            raise ValueError(f"{spec.name}: {expected} Werte für '{label}' erwartet, {len(counts)} gefunden")
         report["labels"][label] = dict(counts.most_common())
 
     texts = [build_text(r, spec.text_fields) for r in records]
@@ -118,7 +118,7 @@ def validate(records: list[dict], spec: CorpusSpec) -> dict:
 
 
 def sample_indices(n_total: int, sample_size: int | None, seed: int) -> np.ndarray:
-    """Uniform random sample without replacement (no stratification: that would use labels)."""
+    """Einfache Zufallsstichprobe ohne Zurücklegen (keine Schichtung, denn dafür bräuchte man die Labels)."""
     if sample_size is None or sample_size >= n_total:
         return np.arange(n_total)
     rng = np.random.default_rng(seed)
@@ -130,7 +130,7 @@ class Corpus:
     spec: CorpusSpec
     texts: list[str]
     labels: dict[str, np.ndarray]
-    indices: np.ndarray  # positions in the original file
+    indices: np.ndarray  # Positionen in der Originaldatei
 
 
 def load_corpus(data_dir: str | Path, name: str, sample_size: int | None, seed: int) -> tuple[Corpus, dict]:
@@ -138,7 +138,7 @@ def load_corpus(data_dir: str | Path, name: str, sample_size: int | None, seed: 
     records = read_jsonl(Path(data_dir) / spec.path)
     report = validate(records, spec)
 
-    # empty texts are dropped before sampling so that every method sees the same input
+    # leere Texte fallen vor der Stichprobe weg, damit jedes Verfahren dieselben Texte bekommt
     keep = [i for i, r in enumerate(records) if build_text(r, spec.text_fields)]
     chosen = np.asarray(keep)[sample_indices(len(keep), sample_size, seed)]
 

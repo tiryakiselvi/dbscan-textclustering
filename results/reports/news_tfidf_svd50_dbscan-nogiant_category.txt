@@ -1,0 +1,43 @@
+Mehrheitszuordnung: 9 Cluster -> 6 Klassen; 5185 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).
+Accuracy über alle 10000 Texte: 0.107
+
+                precision    recall  f1-score   support
+
+ARTS & CULTURE      0.000     0.000     0.000        56
+  BLACK VOICES      0.000     0.000     0.000       238
+      BUSINESS      0.000     0.000     0.000       309
+       COLLEGE      0.000     0.000     0.000        47
+        COMEDY      0.000     0.000     0.000       255
+         CRIME      0.000     0.000     0.000       173
+CULTURE & ARTS      0.000     0.000     0.000       113
+       DIVORCE      0.000     0.000     0.000       169
+     EDUCATION      0.000     0.000     0.000        58
+ ENTERTAINMENT      0.148     0.011     0.020       843
+   ENVIRONMENT      0.000     0.000     0.000       197
+         FIFTY      0.000     0.000     0.000        77
+     GOOD NEWS      0.000     0.000     0.000        80
+HEALTHY LIVING      0.143     0.006     0.012       332
+ HOME & LIVING      0.000     0.000     0.000       201
+        IMPACT      0.000     0.000     0.000       156
+         MEDIA      0.000     0.000     0.000       128
+         MONEY      0.000     0.000     0.000        76
+     PARENTING      0.000     0.000     0.000       652
+      POLITICS      0.214     0.562     0.310      1695
+  QUEER VOICES      0.000     0.000     0.000       319
+      RELIGION      0.000     0.000     0.000       138
+       SCIENCE      0.000     0.000     0.000       105
+        SPORTS      0.000     0.000     0.000       261
+         STYLE      0.000     0.000     0.000       104
+STYLE & BEAUTY      0.694     0.108     0.188       461
+         TASTE      0.217     0.025     0.045       396
+          TECH      0.000     0.000     0.000        98
+        TRAVEL      0.000     0.000     0.000       498
+      WEDDINGS      0.000     0.000     0.000       169
+    WEIRD NEWS      0.000     0.000     0.000       122
+      WELLNESS      0.280     0.057     0.094       867
+         WOMEN      0.000     0.000     0.000       177
+         WORLD      0.000     0.000     0.000       430
+
+     micro avg      0.223     0.107     0.145     10000
+     macro avg      0.050     0.023     0.020     10000
+  weighted avg      0.118     0.107     0.073     10000

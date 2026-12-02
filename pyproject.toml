@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "textclust"
 version = "0.1.0"
-description = "DBSCAN and OPTICS on text corpora (LMU seminar Klassifikation und Clustering)"
+description = "DBSCAN und OPTICS auf Textkorpora (LMU-Hauptseminar Klassifikation und Clustering)"
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",

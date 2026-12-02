@@ -1,4 +1,4 @@
-# course data is password protected and must not be published
+# die Kursdaten sind passwortgeschützt und dürfen nicht veröffentlicht werden
 data/
 cache/
 *.npy
@@ -8,4 +8,7 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 .venv/
+.venv-emb/
+smoke_test/
+node_modules/
 .pytest_cache/

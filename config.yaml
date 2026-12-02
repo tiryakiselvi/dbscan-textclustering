@@ -1,12 +1,12 @@
-# Experiment configuration. Paths are relative to the repository root.
+# Konfiguration der Experimente. Pfade sind relativ zum Hauptordner des Repositorys.
 
-data_dir: data            # extracted course archive (contains letters/, news/, sentiment/)
-cache_dir: cache          # embeddings (.npy), not versioned
+data_dir: data            # entpacktes Kursarchiv (enthält letters/, news/, sentiment/)
+cache_dir: cache          # Embeddings (.npy), nicht versioniert
 results_dir: results
 figures_dir: figures
 
 seed: 42
-sample_size: 10000        # identical random sample for all methods per corpus
+sample_size: 10000        # pro Korpus dieselbe Zufallsstichprobe für alle Verfahren
 
 corpora: [letters, news, imdb]
 
@@ -20,17 +20,28 @@ reduction_dims: 50
 
 embedding:
   model: intfloat/multilingual-e5-base
-  prefix: "query: "       # e5 models expect a prefix; "query: " for symmetric tasks
+  prefix: "query: "       # e5-Modelle erwarten ein Präfix; "query: " für symmetrische Aufgaben
   max_seq_length: 512
 
 dbscan:
   min_samples: [5, 10, 20]
-  sweep_min_samples: 10   # min_samples used for the eps sweep (H1, H2)
+  sweep_min_samples: 10   # min_samples für den ε-Sweep (H1, H2)
   sweep_points: 30
 
 optics:
   min_samples: 10
   xi: [0.03, 0.05, 0.1]
-  min_cluster_size: 0.005 # share of n
+  min_cluster_size: 0.005 # Anteil an n
 
-silhouette_sample_size: null   # null = exact on all points
+hdbscan:
+  min_cluster_size: 50
+  min_samples: 10
+
+kmeans:
+  seeds: [42, 43, 44, 45, 46]   # Vergleichsverfahren, Oracle-k = Zahl der Goldklassen
+
+stability:
+  runs: 5          # DBSCAN auf Teilstichproben, verglichen mit dem vollen Lauf
+  share: 0.8
+
+silhouette_sample_size: null   # null = exakt über alle Punkte

@@ -1,4 +1,4 @@
-"""Illustrations for the theory part of the talk (synthetic 2D data, fixed seeds).
+"""Abbildungen für den Theorieteil des Vortrags (synthetische 2D-Daten, feste Seeds).
 
     python scripts/theory_figures.py  ->  figures/theory/*.png
 """
@@ -14,7 +14,7 @@ from sklearn.cluster import DBSCAN, KMeans  # noqa: E402
 from sklearn.datasets import make_moons  # noqa: E402
 
 OUT = Path("figures/theory")
-GREEN, LIGHT, GREY, RED, INK = "#2F854C", "#9CC9A9", "#B0B0B0", "#C0392B", "#2B2B2B"
+GREEN, GREY, RED, INK = "#2F854C", "#B0B0B0", "#C0392B", "#2B2B2B"
 plt.rcParams.update({"figure.dpi": 200, "savefig.bbox": "tight", "font.size": 11,
                      "axes.spines.top": False, "axes.spines.right": False})
 
@@ -42,7 +42,7 @@ def kmeans_vs_dbscan():
 
 
 def point_types():
-    """Core, border and noise points for eps = 1, MinPts = 4 (point itself counted)."""
+    """Kern-, Rand- und Rauschpunkte für ε = 1 und MinPts = 4 (Punkt selbst mitgezählt)."""
     P = np.array([[0, 0], [0.7, 0.3], [0.4, -0.6], [-0.5, 0.5], [-0.6, -0.3],
                   [1.5, 0.4], [3.3, -0.4], [-1.2, 1.2]])
     eps, min_pts = 1.0, 4
@@ -73,4 +73,4 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     kmeans_vs_dbscan()
     point_types()
-    print("written to", OUT)
+    print("geschrieben nach", OUT)

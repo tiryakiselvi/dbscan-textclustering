@@ -1,0 +1,56 @@
+19:33:16 INFO letters: 10000 Texte (Seed 42)
+19:33:19 INFO auf 50 Dimensionen reduziert, erklärte Varianz 0.092
+19:33:20 INFO letters/tfidf: Distanzmatrix nach 1 s
+19:33:26 INFO letters/tfidf: DBSCAN (Knick) nach 8 s
+19:34:17 INFO letters/tfidf: ε-Sweep nach 59 s
+19:34:25 INFO letters/tfidf: DBSCAN-Tabellen und Stabilität nach 66 s
+19:36:51 INFO letters/tfidf: OPTICS nach 213 s
+19:36:57 INFO letters/tfidf: HDBSCAN nach 218 s
+19:36:57 INFO letters/tfidf fertig nach 218 s
+19:36:58 INFO letters/tfidf_svd50: Distanzmatrix nach 1 s
+19:37:06 INFO letters/tfidf_svd50: DBSCAN (Knick) nach 9 s
+19:38:04 INFO letters/tfidf_svd50: ε-Sweep nach 67 s
+19:38:15 INFO letters/tfidf_svd50: DBSCAN-Tabellen und Stabilität nach 78 s
+19:39:11 INFO letters/tfidf_svd50: OPTICS nach 134 s
+19:39:16 INFO letters/tfidf_svd50: HDBSCAN nach 140 s
+19:40:32 INFO letters/tfidf_svd50: K-Means nach 215 s
+19:40:32 INFO letters/tfidf_svd50 fertig nach 215 s
+19:40:32 INFO letters fertig nach 438 s
+19:40:37 INFO news: 10000 Texte (Seed 42)
+19:40:37 WARNING 2 Texte haben nach dem Filtern keinen TF-IDF-Term
+19:40:39 INFO auf 50 Dimensionen reduziert, erklärte Varianz 0.075
+19:40:40 INFO news/tfidf: Distanzmatrix nach 1 s
+19:40:48 INFO news/tfidf: DBSCAN (Knick) nach 9 s
+19:41:35 INFO news/tfidf: ε-Sweep nach 56 s
+19:41:41 INFO news/tfidf: DBSCAN-Tabellen und Stabilität nach 63 s
+19:43:05 INFO news/tfidf: OPTICS nach 146 s
+19:43:10 INFO news/tfidf: HDBSCAN nach 151 s
+19:43:10 INFO news/tfidf fertig nach 151 s
+19:43:11 INFO news/tfidf_svd50: Distanzmatrix nach 1 s
+19:43:18 INFO news/tfidf_svd50: DBSCAN (Knick) nach 8 s
+19:44:07 INFO news/tfidf_svd50: ε-Sweep nach 58 s
+19:44:16 INFO news/tfidf_svd50: DBSCAN-Tabellen und Stabilität nach 66 s
+19:45:11 INFO news/tfidf_svd50: OPTICS nach 121 s
+19:45:16 INFO news/tfidf_svd50: HDBSCAN nach 127 s
+19:46:00 INFO news/tfidf_svd50: K-Means nach 170 s
+19:46:00 INFO news/tfidf_svd50 fertig nach 170 s
+19:46:00 INFO news fertig nach 328 s
+19:46:06 INFO imdb: 10000 Texte (Seed 42)
+19:46:16 INFO auf 50 Dimensionen reduziert, erklärte Varianz 0.038
+19:46:20 INFO imdb/tfidf: Distanzmatrix nach 4 s
+19:46:26 INFO imdb/tfidf: DBSCAN (Knick) nach 10 s
+19:47:19 INFO imdb/tfidf: ε-Sweep nach 63 s
+19:47:26 INFO imdb/tfidf: DBSCAN-Tabellen und Stabilität nach 70 s
+20:02:39 INFO imdb/tfidf: OPTICS nach 983 s
+20:02:43 INFO imdb/tfidf: HDBSCAN nach 987 s
+20:02:43 INFO imdb/tfidf fertig nach 987 s
+20:02:44 INFO imdb/tfidf_svd50: Distanzmatrix nach 1 s
+20:02:52 INFO imdb/tfidf_svd50: DBSCAN (Knick) nach 9 s
+20:03:43 INFO imdb/tfidf_svd50: ε-Sweep nach 60 s
+20:03:51 INFO imdb/tfidf_svd50: DBSCAN-Tabellen und Stabilität nach 68 s
+20:04:48 INFO imdb/tfidf_svd50: OPTICS nach 125 s
+20:04:53 INFO imdb/tfidf_svd50: HDBSCAN nach 130 s
+20:05:11 INFO imdb/tfidf_svd50: K-Means nach 148 s
+20:05:11 INFO imdb/tfidf_svd50 fertig nach 148 s
+20:05:11 INFO imdb fertig nach 1151 s
+20:05:11 INFO /tmp/final/results/summary.csv enthält jetzt 179 Zeilen

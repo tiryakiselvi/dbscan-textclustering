@@ -1,92 +1,119 @@
 {
- "0": [
-  "of",
-  "in",
-  "and",
-  "for",
-  "is",
-  "on",
-  "trump",
-  "with"
- ],
- "1": [
-  "be",
-  "to be",
-  "will",
-  "will be",
-  "dare",
-  "100",
-  "and",
-  "on"
- ],
- "2": [
-  "you need",
-  "to know",
-  "huffpost rise",
-  "need to",
-  "need",
-  "rise",
-  "know",
-  "huffpost"
- ],
- "3": [
-  "we",
-  "our",
-  "and",
-  "of",
-  "we re",
-  "re",
-  "that",
-  "in"
- ],
- "4": [
-  "day",
-  "the day",
-  "mother day",
-  "recipe",
-  "mother",
-  "of",
-  "of the",
-  "valentine day"
- ],
- "5": [
-  "will",
-  "probe",
-  "ohio",
-  "the vote",
-  "senate",
-  "general",
-  "tournament",
-  "off"
- ],
- "6": [
-  "you",
-  "have",
-  "you don",
-  "have to",
-  "don have",
-  "have you",
-  "don",
-  "won"
- ],
- "7": [
-  "that",
-  "is",
-  "that is",
-  "companies that",
-  "apart",
-  "owe",
-  "explains the",
-  "trade"
- ],
- "8": [
-  "check",
-  "check out",
-  "huffpost",
-  "pinterest",
-  "want more",
-  "out huffpost",
-  "twitter",
-  "facebook"
- ]
+ "0": {
+  "size": 4406,
+  "terms": [
+   "of",
+   "in",
+   "and",
+   "for",
+   "is",
+   "on",
+   "trump",
+   "with"
+  ]
+ },
+ "1": {
+  "size": 61,
+  "terms": [
+   "be",
+   "to be",
+   "will",
+   "will be",
+   "dare",
+   "100",
+   "and",
+   "on"
+  ]
+ },
+ "2": {
+  "size": 26,
+  "terms": [
+   "you need",
+   "to know",
+   "huffpost rise",
+   "need to",
+   "need",
+   "rise",
+   "know",
+   "huffpost"
+  ]
+ },
+ "3": {
+  "size": 175,
+  "terms": [
+   "we",
+   "our",
+   "and",
+   "of",
+   "we re",
+   "re",
+   "that",
+   "in"
+  ]
+ },
+ "4": {
+  "size": 46,
+  "terms": [
+   "day",
+   "the day",
+   "mother day",
+   "recipe",
+   "mother",
+   "of",
+   "of the",
+   "valentine day"
+  ]
+ },
+ "5": {
+  "size": 6,
+  "terms": [
+   "will",
+   "probe",
+   "ohio",
+   "the vote",
+   "senate",
+   "general",
+   "tournament",
+   "off"
+  ]
+ },
+ "6": {
+  "size": 14,
+  "terms": [
+   "you",
+   "have",
+   "you don",
+   "have to",
+   "don have",
+   "have you",
+   "don",
+   "won"
+  ]
+ },
+ "7": {
+  "size": 9,
+  "terms": [
+   "that",
+   "is",
+   "that is",
+   "companies that",
+   "apart",
+   "owe",
+   "explains the",
+   "trade"
+  ]
+ },
+ "8": {
+  "size": 72,
+  "terms": [
+   "check",
+   "check out",
+   "huffpost",
+   "pinterest",
+   "want more",
+   "out huffpost",
+   "twitter",
+   "facebook"
+  ]
+ }
 }

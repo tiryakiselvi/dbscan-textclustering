@@ -1,18 +1,19 @@
-"""Clustering methods and the parameter heuristics for DBSCAN.
+"""Clustering-Verfahren und die Heuristiken für die Parameter von DBSCAN.
 
-All density-based methods work on a precomputed cosine distance matrix D.
-At n = 10,000 the matrix needs about 0.8 GB (float64), which is cheaper than
-recomputing neighbourhoods for every point of the eps sweep, and it lets
-DBSCAN, OPTICS and the silhouette score use exactly the same distances.
+Alle dichtebasierten Verfahren arbeiten auf einer vorab berechneten Kosinus-
+Distanzmatrix D. Bei n = 10.000 braucht die Matrix etwa 0,8 GB (float64). Das ist
+günstiger, als für jeden Punkt des ε-Sweeps die Nachbarschaften neu zu berechnen,
+und DBSCAN, HDBSCAN und der Silhouette Score verwenden so exakt dieselben Distanzen.
 """
 
 from __future__ import annotations
 
 import time
+import warnings
 from dataclasses import dataclass
 
 import numpy as np
-from sklearn.cluster import DBSCAN, OPTICS, KMeans, cluster_optics_xi
+from sklearn.cluster import DBSCAN, HDBSCAN, OPTICS, KMeans, cluster_optics_xi
 from sklearn.metrics.pairwise import cosine_distances
 
 
@@ -27,24 +28,24 @@ class ClusterResult:
 
 def distance_matrix(X) -> np.ndarray:
     D = cosine_distances(X)
-    np.clip(D, 0.0, 2.0, out=D)  # rounding can produce tiny negatives
+    np.clip(D, 0.0, 2.0, out=D)  # Rundungsfehler können winzige negative Werte erzeugen
     np.fill_diagonal(D, 0.0)
     return D
 
 
 def k_distances(D: np.ndarray, k: int) -> np.ndarray:
-    """Sorted distance of every point to its k-th neighbour, the point itself counted.
+    """Sortierte Distanz jedes Punktes zu seinem k-ten Nachbarn, der Punkt selbst mitgezählt.
 
-    This matches scikit-learn's DBSCAN, where min_samples includes the point,
-    so with k = min_samples a point is a core point exactly if its k-distance <= eps.
+    Das entspricht DBSCAN in scikit-learn, wo min_samples den Punkt selbst einschließt.
+    Mit k = min_samples ist ein Punkt also genau dann Kernpunkt, wenn seine k-Distanz <= ε ist.
     """
     kth = np.partition(D, k - 1, axis=1)[:, k - 1]
     return np.sort(kth)
 
 
 def knee(values: np.ndarray) -> float:
-    """Knee of a sorted, increasing curve: the point farthest below the chord
-    between the first and the last point (the geometric idea behind Kneedle)."""
+    """Knick einer sortierten, steigenden Kurve: der Punkt, der am weitesten unter der Sehne
+    zwischen erstem und letztem Punkt liegt (die geometrische Idee hinter Kneedle)."""
     y = np.asarray(values, dtype=float)
     x = np.linspace(0.0, 1.0, len(y))
     span = y[-1] - y[0]
@@ -69,11 +70,11 @@ def run_dbscan(D: np.ndarray, eps: float, min_samples: int) -> ClusterResult:
 
 def run_optics(X, min_samples: int, xis: list[float],
                min_cluster_size: float | int | None = None) -> list[ClusterResult]:
-    """Fit OPTICS once, then extract clusters for several xi values from the same ordering.
+    """OPTICS einmal anpassen und danach für mehrere ξ-Werte Cluster aus derselben Ordnung extrahieren.
 
-    OPTICS gets the feature matrix, not D: with metric="precomputed" scikit-learn
-    re-validates the whole n x n matrix for every single neighbourhood query,
-    which makes the fit cubic in practice. Cosine distances on X are identical.
+    OPTICS bekommt die Merkmalsmatrix, nicht D: Mit metric="precomputed" prüft scikit-learn
+    bei jeder einzelnen Nachbarschaftsanfrage die ganze n x n-Matrix erneut, dadurch wird die
+    Anpassung praktisch kubisch. Die Kosinus-Distanzen auf X sind dieselben.
     """
     start = time.perf_counter()
     model = OPTICS(min_samples=min_samples, metric="cosine", algorithm="brute", cluster_method="xi",
@@ -98,8 +99,19 @@ def run_optics(X, min_samples: int, xis: list[float],
     return results
 
 
+def run_hdbscan(D: np.ndarray, min_cluster_size: int, min_samples: int) -> ClusterResult:
+    """HDBSCAN (Campello et al. 2013; McInnes et al. 2017): kein ε, Cluster aus der Dichtehierarchie."""
+    start = time.perf_counter()
+    model = HDBSCAN(min_cluster_size=min_cluster_size, min_samples=min_samples, metric="precomputed")
+    with warnings.catch_warnings():  # neuere scikit-learn-Versionen warnen wegen des Standardwerts von `copy`
+        warnings.simplefilter("ignore", FutureWarning)
+        labels = model.fit_predict(D.copy())  # scikit-learn kann eine vorab berechnete Matrix direkt verändern
+    return ClusterResult("hdbscan", labels, {"min_cluster_size": min_cluster_size, "min_samples": min_samples},
+                         time.perf_counter() - start)
+
+
 def run_kmeans(X, k: int, seed: int, n_init: int = 10) -> ClusterResult:
-    """Reference method. k = number of gold classes is an 'oracle k' and is reported as such."""
+    """Vergleichsverfahren. k = Zahl der Goldklassen ist ein „Oracle-k“ und wird auch so berichtet."""
     start = time.perf_counter()
     model = KMeans(n_clusters=k, init="k-means++", n_init=n_init, random_state=seed)
     labels = model.fit_predict(X)

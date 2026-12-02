@@ -1,0 +1,59 @@
+19:33:49 INFO letters: 10000 Texte (Seed 42)
+19:33:51 INFO auf 50 Dimensionen reduziert, erklärte Varianz 0.418
+19:33:52 INFO letters/emb: Distanzmatrix nach 1 s
+19:33:57 INFO letters/emb: DBSCAN (Knick) nach 6 s
+19:34:31 INFO letters/emb: ε-Sweep nach 40 s
+19:34:36 INFO letters/emb: DBSCAN-Tabellen und Stabilität nach 45 s
+19:45:30 INFO letters/emb: OPTICS nach 699 s
+19:45:35 INFO letters/emb: HDBSCAN nach 704 s
+19:47:07 INFO letters/emb: K-Means nach 796 s
+19:47:07 INFO letters/emb fertig nach 796 s
+19:47:08 INFO letters/emb_pca50: Distanzmatrix nach 1 s
+19:47:13 INFO letters/emb_pca50: DBSCAN (Knick) nach 6 s
+19:47:49 INFO letters/emb_pca50: ε-Sweep nach 42 s
+19:47:55 INFO letters/emb_pca50: DBSCAN-Tabellen und Stabilität nach 48 s
+19:48:51 INFO letters/emb_pca50: OPTICS nach 104 s
+19:48:55 INFO letters/emb_pca50: HDBSCAN nach 109 s
+19:49:45 INFO letters/emb_pca50: K-Means nach 158 s
+19:49:45 INFO letters/emb_pca50 fertig nach 158 s
+19:49:45 INFO letters fertig nach 957 s
+19:49:48 INFO news: 10000 Texte (Seed 42)
+19:49:49 WARNING 2 Texte haben nach dem Filtern keinen TF-IDF-Term
+19:49:49 INFO auf 50 Dimensionen reduziert, erklärte Varianz 0.390
+19:49:51 INFO news/emb: Distanzmatrix nach 1 s
+19:49:55 INFO news/emb: DBSCAN (Knick) nach 6 s
+19:50:34 INFO news/emb: ε-Sweep nach 45 s
+19:50:38 INFO news/emb: DBSCAN-Tabellen und Stabilität nach 49 s
+20:01:53 INFO news/emb: OPTICS nach 724 s
+20:01:59 INFO news/emb: HDBSCAN nach 729 s
+20:03:41 INFO news/emb: K-Means nach 832 s
+20:03:41 INFO news/emb fertig nach 832 s
+20:03:42 INFO news/emb_pca50: Distanzmatrix nach 1 s
+20:03:47 INFO news/emb_pca50: DBSCAN (Knick) nach 6 s
+20:04:22 INFO news/emb_pca50: ε-Sweep nach 41 s
+20:04:27 INFO news/emb_pca50: DBSCAN-Tabellen und Stabilität nach 46 s
+20:05:26 INFO news/emb_pca50: OPTICS nach 105 s
+20:05:31 INFO news/emb_pca50: HDBSCAN nach 109 s
+20:05:39 INFO news/emb_pca50: K-Means nach 118 s
+20:05:39 INFO news/emb_pca50 fertig nach 118 s
+20:05:39 INFO news fertig nach 955 s
+20:05:43 INFO imdb: 10000 Texte (Seed 42)
+20:05:49 INFO auf 50 Dimensionen reduziert, erklärte Varianz 0.403
+20:05:50 INFO imdb/emb: Distanzmatrix nach 1 s
+20:05:55 INFO imdb/emb: DBSCAN (Knick) nach 6 s
+20:06:27 INFO imdb/emb: ε-Sweep nach 39 s
+20:06:32 INFO imdb/emb: DBSCAN-Tabellen und Stabilität nach 44 s
+20:17:02 INFO imdb/emb: OPTICS nach 673 s
+20:17:05 INFO imdb/emb: HDBSCAN nach 677 s
+20:17:14 INFO imdb/emb: K-Means nach 685 s
+20:17:14 INFO imdb/emb fertig nach 685 s
+20:17:14 INFO imdb/emb_pca50: Distanzmatrix nach 1 s
+20:17:20 INFO imdb/emb_pca50: DBSCAN (Knick) nach 6 s
+20:17:47 INFO imdb/emb_pca50: ε-Sweep nach 34 s
+20:17:51 INFO imdb/emb_pca50: DBSCAN-Tabellen und Stabilität nach 37 s
+20:18:48 INFO imdb/emb_pca50: OPTICS nach 95 s
+20:18:53 INFO imdb/emb_pca50: HDBSCAN nach 99 s
+20:18:58 INFO imdb/emb_pca50: K-Means nach 105 s
+20:18:58 INFO imdb/emb_pca50 fertig nach 105 s
+20:18:58 INFO imdb fertig nach 799 s
+20:18:58 INFO /tmp/final/results/summary.csv enthält jetzt 218 Zeilen

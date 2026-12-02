@@ -1,12 +1,13 @@
-"""Internal and external evaluation, with explicit handling of DBSCAN noise (label -1).
+"""Interne und externe Evaluation mit ausdrücklicher Behandlung des DBSCAN-Rauschens (Label -1).
 
-Two views are reported for every result:
+Für jedes Ergebnis werden zwei Sichten berichtet:
 
-* ``all``:       every document, noise counted as one extra group "-1"
-* ``clustered``: only documents assigned to a cluster, plus the coverage
+* ``all``:       alle Texte, Rauschen zählt als eine zusätzliche Gruppe „-1“
+* ``clustered``: nur Texte, die einem Cluster zugeordnet sind, dazu die Abdeckung
 
-The silhouette score is not defined for noise. scikit-learn does not know
-about it, so passing -1 labels unchanged silently treats noise as a cluster.
+Für Rauschpunkte ist der Silhouette Score nicht definiert. scikit-learn weiß davon
+nichts: Gibt man die Labels -1 unverändert weiter, wird Rauschen stillschweigend
+wie ein eigener Cluster behandelt.
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ def _silhouette(D: np.ndarray, labels: np.ndarray, sample_size: int | None, seed
 
 
 def internal(D: np.ndarray, labels: np.ndarray, sample_size: int | None = None, seed: int = 0) -> dict:
-    """Internal measures on the precomputed cosine distance matrix D."""
+    """Interne Maße auf der vorab berechneten Kosinus-Distanzmatrix D."""
     mask = labels != NOISE
     clusters = labels[mask]
     sizes = np.bincount(clusters) if mask.any() else np.array([], dtype=int)
@@ -64,16 +65,16 @@ def external(y_true: np.ndarray, labels: np.ndarray) -> dict:
 
 
 def contingency(y_true: np.ndarray, labels: np.ndarray) -> pd.DataFrame:
-    """Cluster x class table (rows: clusters incl. noise, columns: gold classes)."""
+    """Tabelle Cluster x Klasse (Zeilen: Cluster einschließlich Rauschen, Spalten: Goldklassen)."""
     table = pd.crosstab(pd.Series(labels, name="cluster"), pd.Series(y_true, name="class"))
-    return table.rename(index={NOISE: "noise"})
+    return table.rename(index={NOISE: "Rauschen"})
 
 
 def majority_mapping(y_true: np.ndarray, labels: np.ndarray) -> tuple[np.ndarray, dict]:
-    """Map every cluster to its most frequent gold class; noise stays 'NOISE'.
+    """Jeden Cluster seiner häufigsten Goldklasse zuordnen; Rauschen bleibt „RAUSCHEN“.
 
-    Only an illustrative add-on so the result can be read in the format of a
-    classification report; several clusters may map to the same class.
+    Nur eine anschauliche Ergänzung, damit sich das Ergebnis im Format eines
+    Klassifikationsberichts lesen lässt; mehrere Cluster können dieselbe Klasse bekommen.
     """
     mapping = {}
     for c in np.unique(labels):
@@ -81,13 +82,19 @@ def majority_mapping(y_true: np.ndarray, labels: np.ndarray) -> tuple[np.ndarray
             continue
         values, counts = np.unique(y_true[labels == c], return_counts=True)
         mapping[int(c)] = str(values[np.argmax(counts)])
-    y_pred = np.array([mapping.get(int(c), "NOISE") for c in labels])
+    y_pred = np.array([mapping.get(int(c), "RAUSCHEN") for c in labels])
     return y_pred, mapping
 
 
 def classification_view(y_true: np.ndarray, labels: np.ndarray) -> dict:
+    """Klassifikationsbericht und Konfusionsmatrix nach Mehrheitszuordnung (Format der Seminaranforderung)."""
     y_pred, mapping = majority_mapping(y_true, labels)
     classes = sorted(set(y_true))
-    report = metrics.classification_report(y_true, y_pred, labels=classes, output_dict=True, zero_division=0)
-    confusion = pd.crosstab(pd.Series(y_true, name="gold"), pd.Series(y_pred, name="predicted"))
-    return {"mapping": mapping, "report": report, "confusion": confusion}
+    text = metrics.classification_report(y_true, y_pred, labels=classes, zero_division=0, digits=3)
+    noise = int((labels == NOISE).sum())
+    accuracy = float((y_pred == y_true).mean())
+    header = (f"Mehrheitszuordnung: {len(mapping)} Cluster -> {len(set(mapping.values()))} Klassen; "
+              f"{noise} Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).\n"
+              f"Accuracy über alle {len(y_true)} Texte: {accuracy:.3f}\n\n")
+    confusion = pd.crosstab(pd.Series(y_true, name="gold"), pd.Series(y_pred, name="vorhergesagt"))
+    return {"mapping": mapping, "text": header + text, "confusion": confusion, "accuracy": accuracy}

@@ -1,0 +1,16 @@
+Mehrheitszuordnung: 14 Cluster -> 6 Klassen; 4930 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).
+Accuracy über alle 10000 Texte: 0.195
+
+                            precision    recall  f1-score   support
+
+               Franz Kafka      0.538     0.012     0.023       583
+        Friedrich Schiller      0.526     0.019     0.037       527
+              Henrik Ibsen      0.369     0.981     0.536      1850
+               James Joyce      0.000     0.000     0.000      1416
+Johann Wolfgang von Goethe      1.000     0.011     0.022       444
+            Virginia Woolf      0.972     0.027     0.053      3874
+             Wilhelm Busch      0.800     0.003     0.006      1306
+
+                 micro avg      0.384     0.195     0.258     10000
+                 macro avg      0.601     0.150     0.097     10000
+              weighted avg      0.653     0.195     0.125     10000

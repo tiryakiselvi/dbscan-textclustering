@@ -1,3 +1,5 @@
+"""Kleine Tests für Laden, Clustering und Evaluation auf synthetischen Daten."""
+
 import json
 
 import numpy as np
@@ -10,7 +12,7 @@ from textclust.data import CorpusSpec, build_text, clean_text, sample_indices, v
 
 @pytest.fixture
 def blobs():
-    # three blobs at 120 degree angles: well separated under cosine distance
+    # drei Punktwolken im Winkel von 120 Grad: unter Kosinusdistanz gut getrennt
     centers = [[5.0, 0.0], [-2.5, 4.33], [-2.5, -4.33]]
     return make_blobs(n_samples=300, centers=centers, cluster_std=0.3, random_state=0)
 
@@ -45,7 +47,7 @@ def test_k_distance_matches_dbscan_core_definition(blobs):
     kdist_unsorted = np.partition(D, k - 1, axis=1)[:, k - 1]
     eps = float(np.median(kdist_unsorted))
     res = cluster.run_dbscan(D, eps, k)
-    # a point is core exactly if its k-distance (self included) is <= eps
+    # ein Punkt ist genau dann Kernpunkt, wenn seine k-Distanz (Punkt selbst mitgezählt) <= ε ist
     assert res.extra["n_core"] == int((kdist_unsorted <= eps).sum())
 
 
@@ -63,7 +65,7 @@ def test_noise_handling_in_metrics():
     ext = evaluate.external(y, labels)
     assert ext["coverage"] == pytest.approx(0.8)
     assert ext["ari_clustered"] == pytest.approx(1.0)
-    assert ext["ari_all"] < 1.0  # noise counted as its own group lowers agreement
+    assert ext["ari_all"] < 1.0  # Rauschen als eigene Gruppe senkt die Übereinstimmung
 
 
 def test_silhouette_excludes_noise():
@@ -91,7 +93,7 @@ def test_majority_mapping_marks_noise():
     labels = np.array([0, 0, 1, -1])
     pred, mapping = evaluate.majority_mapping(y, labels)
     assert mapping == {0: "a", 1: "b"}
-    assert pred[-1] == "NOISE"
+    assert pred[-1] == "RAUSCHEN"
 
 
 def test_optics_extracts_several_xi(blobs):
@@ -99,4 +101,21 @@ def test_optics_extracts_several_xi(blobs):
     results = cluster.run_optics(X, min_samples=10, xis=[0.05, 0.1])
     assert [r.params["xi"] for r in results] == [0.05, 0.1]
     assert all(len(r.labels) == len(X) for r in results)
-    json.dumps(results[0].params)  # params must stay serialisable
+    json.dumps(results[0].params)  # die Parameter müssen als JSON speicherbar bleiben
+
+
+def test_hdbscan_finds_blobs(blobs):
+    X, y = blobs
+    D = cluster.distance_matrix(X)
+    before = D.copy()
+    res = cluster.run_hdbscan(D, min_cluster_size=20, min_samples=5)
+    assert evaluate.external(y, res.labels)["ari_clustered"] > 0.9
+    assert np.array_equal(D, before)  # die gemeinsam genutzte Distanzmatrix darf sich nicht verändern
+
+
+def test_classification_view_reports_noise():
+    y = np.array(["a", "a", "b", "b"])
+    labels = np.array([0, 0, 1, -1])
+    view = evaluate.classification_view(y, labels)
+    assert "RAUSCHEN" in view["text"]
+    assert view["confusion"].loc["b", "RAUSCHEN"] == 1

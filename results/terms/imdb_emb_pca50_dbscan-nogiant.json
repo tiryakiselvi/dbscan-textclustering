@@ -1,0 +1,80 @@
+{
+ "0": {
+  "size": 4355,
+  "terms": [
+   "this movie",
+   "so",
+   "they",
+   "just",
+   "like",
+   "if",
+   "from",
+   "who"
+  ]
+ },
+ "1": {
+  "size": 7,
+  "terms": [
+   "toni",
+   "italian",
+   "mafia",
+   "may",
+   "hotel",
+   "valeria",
+   "is masterful",
+   "and gripping"
+  ]
+ },
+ "2": {
+  "size": 5,
+  "terms": [
+   "japanese",
+   "ninja",
+   "the ninja",
+   "films",
+   "familiar with",
+   "debut",
+   "genre",
+   "ring"
+  ]
+ },
+ "3": {
+  "size": 8,
+  "terms": [
+   "matthau",
+   "walter matthau",
+   "walter",
+   "neil simon",
+   "lemmon",
+   "neil",
+   "simon",
+   "felix"
+  ]
+ },
+ "4": {
+  "size": 7,
+  "terms": [
+   "joey",
+   "skip",
+   "her",
+   "she",
+   "peters",
+   "candy",
+   "widmark",
+   "moe"
+  ]
+ },
+ "5": {
+  "size": 6,
+  "terms": [
+   "stone",
+   "miner",
+   "slasher",
+   "the killer",
+   "killer",
+   "slausen",
+   "mine",
+   "gold"
+  ]
+ }
+}

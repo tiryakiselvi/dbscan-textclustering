@@ -1,0 +1,14 @@
+{
+  "name": "dbscan-slides",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Erzeugt slides/DBSCAN_auf_Texten.pptx aus slide_data.json",
+  "main": "build_deck.js",
+  "scripts": {
+    "build": "node build_deck.js"
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "pptxgenjs": "4.0.1"
+  }
+}

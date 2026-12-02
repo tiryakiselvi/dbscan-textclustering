@@ -1,0 +1,11 @@
+Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 65 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).
+Accuracy über alle 10000 Texte: 0.503
+
+              precision    recall  f1-score   support
+
+    negative      0.506     0.995     0.671      5053
+    positive      0.000     0.000     0.000      4947
+
+   micro avg      0.506     0.503     0.504     10000
+   macro avg      0.253     0.497     0.335     10000
+weighted avg      0.256     0.503     0.339     10000

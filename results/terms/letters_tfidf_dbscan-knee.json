@@ -1,12 +1,15 @@
 {
- "0": [
-  "the",
-  "and",
-  "to",
-  "in",
-  "you",
-  "of",
-  "und",
-  "ich"
- ]
+ "0": {
+  "size": 10000,
+  "terms": [
+   "the",
+   "and",
+   "to",
+   "in",
+   "you",
+   "of",
+   "und",
+   "ich"
+  ]
+ }
 }
