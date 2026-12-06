@@ -248,7 +248,7 @@
        "silhouette_clustered_mean": 0.042323549091815904,
        "v_measure_all_mean": 0.6885478086110138,
        "ami_all_sd": 0.011266508255187779,
-       "ari_all_sd": 0.012473146833179974,
+       "ari_all_sd": 0.012473146833179976,
        "silhouette_clustered_sd": 0.00858330404043365
       }
      },
@@ -645,14 +645,14 @@
       "noise_ami_lang": -0.625
      },
      "sweep_best": {
-      "eps": 0.1177197602288476,
-      "ami": 0.3039949764363825,
+      "eps": 0.11771976022884763,
+      "ami": 0.30399497643638257,
       "noise": 0.6121
      },
      "stability": {
       "rule": "largest_cluster<=50%",
-      "ari_mean": 0.9263230170838991,
-      "ari_sd": 0.003590692424825668,
+      "ari_mean": 0.926323017083899,
+      "ari_sd": 0.0035906924248257526,
       "runs": 5
      }
     },
@@ -770,7 +770,7 @@
        "silhouette_clustered_mean": 0.1472476311028003,
        "v_measure_all_mean": 0.6120429546421975,
        "ami_all_sd": 0.008649244963771709,
-       "ari_all_sd": 0.021187050955445673,
+       "ari_all_sd": 0.021187050955445676,
        "silhouette_clustered_sd": 0.014539322517426895
       }
      },
@@ -1904,8 +1904,8 @@
      },
      "sweep_best": {
       "eps": 0.8418751566791877,
-      "ami": 0.1937668819735885,
-      "noise": 0.3622999999999999
+      "ami": 0.19376688197358855,
+      "noise": 0.36229999999999996
      },
      "stability": {
       "rule": "largest_cluster<=50%",
@@ -2542,14 +2542,14 @@
       "noise_ami_lang": -0.8718576195773081
      },
      "sweep_best": {
-      "eps": 0.2414046206440951,
+      "eps": 0.24140462064409518,
       "ami": 0.5631980871547305,
-      "noise": 0.0081999999999999
+      "noise": 0.008199999999999985
      },
      "stability": {
       "rule": "largest_cluster<=50%",
-      "ari_mean": 0.9623716862114027,
-      "ari_sd": 0.021972972560928988,
+      "ari_mean": 0.9623716862114025,
+      "ari_sd": 0.021972972560929026,
       "runs": 5
      }
     }
@@ -2980,9 +2980,9 @@
       "noise_ami_category": 0.30147058823529416
      },
      "sweep_best": {
-      "eps": 0.1403434529386717,
-      "ami": 0.0604060546504102,
-      "noise": 0.3716
+      "eps": 0.14034345293867176,
+      "ami": 0.060406054650410275,
+      "noise": 0.37160000000000004
      },
      "stability": {
       "rule": "largest_cluster<=50%",
@@ -3405,8 +3405,8 @@
       "noise_ami_category": 0.9681372549019608
      },
      "sweep_best": {
-      "eps": 0.2975042096499738,
-      "ami": 0.1295106335335305,
+      "eps": 0.29750420964997387,
+      "ami": 0.12951063353353054,
       "noise": 0.7185
      },
      "stability": {
@@ -3821,7 +3821,7 @@
      },
      "sweep_best": {
       "eps": 0.7757717271285818,
-      "ami": 0.058896402641586,
+      "ami": 0.05889640264158608,
       "noise": 0.8095
      },
      "stability": {
@@ -4245,8 +4245,8 @@
       "noise_ami_category": 0.8578947368421052
      },
      "sweep_best": {
-      "eps": 0.2363251244808865,
-      "ami": 0.0508601942823548,
+      "eps": 0.23632512448088652,
+      "ami": 0.050860194282354866,
       "noise": 0.735
      },
      "stability": {
@@ -4683,8 +4683,8 @@
       "noise_ami_sentiment": 0.9999999999999999
      },
      "sweep_best": {
-      "eps": 0.0920254307574239,
-      "ami": 0.0838134301972464,
+      "eps": 0.09202543075742392,
+      "ami": 0.08381343019724645,
       "noise": 0.8465
      },
      "stability": {
@@ -5108,8 +5108,8 @@
       "noise_ami_sentiment": 0.961764705882353
      },
      "sweep_best": {
-      "eps": 0.2371201229506525,
-      "ami": 0.1200789423640072,
+      "eps": 0.23712012295065257,
+      "ami": 0.12007894236400721,
       "noise": 0.9046
      },
      "stability": {
@@ -5523,8 +5523,8 @@
       "noise_ami_sentiment": 0.9460784313725492
      },
      "sweep_best": {
-      "eps": 0.9061379472383796,
-      "ami": 0.0096651427367125,
+      "eps": 0.9061379472383795,
+      "ami": 0.009665142736712564,
       "noise": 0.7525
      },
      "stability": {
@@ -5949,8 +5949,8 @@
      },
      "sweep_best": {
       "eps": 0.2953663420767438,
-      "ami": 0.0032307474306286,
-      "noise": 0.1559
+      "ami": 0.0032307474306286985,
+      "noise": 0.15590000000000004
      },
      "stability": {
       "rule": "largest_cluster<=50%",
@@ -8323,8 +8323,361 @@
   }
  },
  "reports": {
+  "imdb_emb_dbscan-knee_sentiment": {
+   "accuracy": 0.501,
+   "macro_f1": 0.335,
+   "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 111 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "negative",
+     "precision": 0.507,
+     "recall": 0.991,
+     "f1": 0.67,
+     "support": 5053
+    },
+    {
+     "class": "positive",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 4947
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.507,
+     "recall": 0.501,
+     "f1": 0.504,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.253,
+     "recall": 0.496,
+     "f1": 0.335,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.256,
+     "recall": 0.501,
+     "f1": 0.339,
+     "support": 10000
+    }
+   ]
+  },
+  "imdb_emb_dbscan-nogiant_sentiment": {
+   "accuracy": 0.265,
+   "macro_f1": 0.292,
+   "header": "Mehrheitszuordnung: 2 Cluster -> 2 Klassen; 5973 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "negative",
+     "precision": 0.658,
+     "recall": 0.524,
+     "f1": 0.583,
+     "support": 5053
+    },
+    {
+     "class": "positive",
+     "precision": 1.0,
+     "recall": 0.001,
+     "f1": 0.001,
+     "support": 4947
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.658,
+     "recall": 0.265,
+     "f1": 0.378,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.829,
+     "recall": 0.262,
+     "f1": 0.292,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.827,
+     "recall": 0.265,
+     "f1": 0.295,
+     "support": 10000
+    }
+   ]
+  },
+  "imdb_emb_pca50_dbscan-knee_sentiment": {
+   "accuracy": 0.505,
+   "macro_f1": 0.335,
+   "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 10 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "negative",
+     "precision": 0.505,
+     "recall": 0.999,
+     "f1": 0.671,
+     "support": 5053
+    },
+    {
+     "class": "positive",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 4947
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.505,
+     "recall": 0.505,
+     "f1": 0.505,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.253,
+     "recall": 0.499,
+     "f1": 0.335,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.255,
+     "recall": 0.505,
+     "f1": 0.339,
+     "support": 10000
+    }
+   ]
+  },
+  "imdb_emb_pca50_dbscan-nogiant_sentiment": {
+   "accuracy": 0.239,
+   "macro_f1": 0.256,
+   "header": "Mehrheitszuordnung: 6 Cluster -> 2 Klassen; 5612 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "negative",
+     "precision": 0.542,
+     "recall": 0.468,
+     "f1": 0.502,
+     "support": 5053
+    },
+    {
+     "class": "positive",
+     "precision": 0.926,
+     "recall": 0.005,
+     "f1": 0.01,
+     "support": 4947
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.544,
+     "recall": 0.239,
+     "f1": 0.332,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.734,
+     "recall": 0.236,
+     "f1": 0.256,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.732,
+     "recall": 0.239,
+     "f1": 0.259,
+     "support": 10000
+    }
+   ]
+  },
+  "imdb_tfidf_dbscan-knee_sentiment": {
+   "accuracy": 0.505,
+   "macro_f1": 0.336,
+   "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 1 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "negative",
+     "precision": 0.505,
+     "recall": 1.0,
+     "f1": 0.671,
+     "support": 5053
+    },
+    {
+     "class": "positive",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 4947
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.505,
+     "recall": 0.505,
+     "f1": 0.505,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.253,
+     "recall": 0.5,
+     "f1": 0.336,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.255,
+     "recall": 0.505,
+     "f1": 0.339,
+     "support": 10000
+    }
+   ]
+  },
+  "imdb_tfidf_dbscan-nogiant_sentiment": {
+   "accuracy": 0.248,
+   "macro_f1": 0.265,
+   "header": "Mehrheitszuordnung: 20 Cluster -> 2 Klassen; 5207 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "negative",
+     "precision": 0.509,
+     "recall": 0.47,
+     "f1": 0.489,
+     "support": 5053
+    },
+    {
+     "class": "positive",
+     "precision": 0.816,
+     "recall": 0.021,
+     "f1": 0.04,
+     "support": 4947
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.517,
+     "recall": 0.248,
+     "f1": 0.335,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.663,
+     "recall": 0.246,
+     "f1": 0.265,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.661,
+     "recall": 0.248,
+     "f1": 0.267,
+     "support": 10000
+    }
+   ]
+  },
+  "imdb_tfidf_svd50_dbscan-knee_sentiment": {
+   "accuracy": 0.503,
+   "macro_f1": 0.335,
+   "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 65 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "negative",
+     "precision": 0.506,
+     "recall": 0.995,
+     "f1": 0.671,
+     "support": 5053
+    },
+    {
+     "class": "positive",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 4947
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.506,
+     "recall": 0.503,
+     "f1": 0.504,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.253,
+     "recall": 0.497,
+     "f1": 0.335,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.256,
+     "recall": 0.503,
+     "f1": 0.339,
+     "support": 10000
+    }
+   ]
+  },
+  "imdb_tfidf_svd50_dbscan-nogiant_sentiment": {
+   "accuracy": 0.25,
+   "macro_f1": 0.256,
+   "header": "Mehrheitszuordnung: 4 Cluster -> 2 Klassen; 5160 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "negative",
+     "precision": 0.516,
+     "recall": 0.491,
+     "f1": 0.503,
+     "support": 5053
+    },
+    {
+     "class": "positive",
+     "precision": 0.815,
+     "recall": 0.004,
+     "f1": 0.009,
+     "support": 4947
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.517,
+     "recall": 0.25,
+     "f1": 0.337,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.665,
+     "recall": 0.248,
+     "f1": 0.256,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.664,
+     "recall": 0.25,
+     "f1": 0.259,
+     "support": 10000
+    }
+   ]
+  },
   "letters_emb_dbscan-knee_author": {
    "accuracy": 0.384,
+   "macro_f1": 0.079,
    "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 60 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8376,10 +8729,34 @@
      "f1": 0.0,
      "support": 1306
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.386,
+     "recall": 0.384,
+     "f1": 0.385,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.055,
+     "recall": 0.142,
+     "f1": 0.079,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.15,
+     "recall": 0.384,
+     "f1": 0.215,
+     "support": 10000
+    }
    ]
   },
   "letters_emb_dbscan-knee_lang": {
    "accuracy": 0.51,
+   "macro_f1": 0.113,
    "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 60 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8424,10 +8801,34 @@
      "f1": 0.0,
      "support": 25
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.513,
+     "recall": 0.51,
+     "f1": 0.512,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.086,
+     "recall": 0.165,
+     "f1": 0.113,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.265,
+     "recall": 0.51,
+     "f1": 0.348,
+     "support": 10000
+    }
    ]
   },
   "letters_emb_dbscan-nogiant_author": {
    "accuracy": 0.174,
+   "macro_f1": 0.073,
    "header": "Mehrheitszuordnung: 2 Cluster -> 2 Klassen; 5062 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8479,10 +8880,34 @@
      "f1": 0.0,
      "support": 1306
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.352,
+     "recall": 0.174,
+     "f1": 0.233,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.193,
+     "recall": 0.134,
+     "f1": 0.073,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.452,
+     "recall": 0.174,
+     "f1": 0.096,
+     "support": 10000
+    }
    ]
   },
   "letters_emb_dbscan-nogiant_lang": {
    "accuracy": 0.213,
+   "macro_f1": 0.09,
    "header": "Mehrheitszuordnung: 2 Cluster -> 2 Klassen; 5062 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8527,10 +8952,34 @@
      "f1": 0.0,
      "support": 25
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.431,
+     "recall": 0.213,
+     "f1": 0.285,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.238,
+     "recall": 0.12,
+     "f1": 0.09,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.643,
+     "recall": 0.213,
+     "f1": 0.161,
+     "support": 10000
+    }
    ]
   },
   "letters_emb_pca50_dbscan-knee_author": {
    "accuracy": 0.387,
+   "macro_f1": 0.08,
    "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 16 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8582,10 +9031,34 @@
      "f1": 0.0,
      "support": 1306
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.388,
+     "recall": 0.387,
+     "f1": 0.388,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.055,
+     "recall": 0.143,
+     "f1": 0.08,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.15,
+     "recall": 0.387,
+     "f1": 0.216,
+     "support": 10000
+    }
    ]
   },
   "letters_emb_pca50_dbscan-knee_lang": {
    "accuracy": 0.515,
+   "macro_f1": 0.113,
    "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 16 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8630,10 +9103,34 @@
      "f1": 0.0,
      "support": 25
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.516,
+     "recall": 0.515,
+     "f1": 0.515,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.086,
+     "recall": 0.166,
+     "f1": 0.113,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.266,
+     "recall": 0.515,
+     "f1": 0.351,
+     "support": 10000
+    }
    ]
   },
   "letters_emb_pca50_dbscan-nogiant_author": {
    "accuracy": 0.199,
+   "macro_f1": 0.1,
    "header": "Mehrheitszuordnung: 13 Cluster -> 4 Klassen; 5020 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8685,10 +9182,34 @@
      "f1": 0.0,
      "support": 1306
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.4,
+     "recall": 0.199,
+     "f1": 0.266,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.442,
+     "recall": 0.149,
+     "f1": 0.1,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.619,
+     "recall": 0.199,
+     "f1": 0.141,
+     "support": 10000
+    }
    ]
   },
   "letters_emb_pca50_dbscan-nogiant_lang": {
    "accuracy": 0.22,
+   "macro_f1": 0.099,
    "header": "Mehrheitszuordnung: 13 Cluster -> 2 Klassen; 5020 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8733,10 +9254,34 @@
      "f1": 0.0,
      "support": 25
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.442,
+     "recall": 0.22,
+     "f1": 0.294,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.236,
+     "recall": 0.119,
+     "f1": 0.099,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.639,
+     "recall": 0.22,
+     "f1": 0.193,
+     "support": 10000
+    }
    ]
   },
   "letters_tfidf_dbscan-knee_author": {
    "accuracy": 0.387,
+   "macro_f1": 0.08,
    "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 0 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8788,10 +9333,27 @@
      "f1": 0.0,
      "support": 1306
     }
+   ],
+   "averages": [
+    {
+     "class": "macro avg",
+     "precision": 0.055,
+     "recall": 0.143,
+     "f1": 0.08,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.15,
+     "recall": 0.387,
+     "f1": 0.216,
+     "support": 10000
+    }
    ]
   },
   "letters_tfidf_dbscan-knee_lang": {
    "accuracy": 0.516,
+   "macro_f1": 0.113,
    "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 0 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8836,10 +9398,27 @@
      "f1": 0.0,
      "support": 25
     }
+   ],
+   "averages": [
+    {
+     "class": "macro avg",
+     "precision": 0.086,
+     "recall": 0.167,
+     "f1": 0.113,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.266,
+     "recall": 0.516,
+     "f1": 0.351,
+     "support": 10000
+    }
    ]
   },
   "letters_tfidf_dbscan-nogiant_author": {
    "accuracy": 0.195,
+   "macro_f1": 0.097,
    "header": "Mehrheitszuordnung: 14 Cluster -> 6 Klassen; 4930 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8891,10 +9470,34 @@
      "f1": 0.006,
      "support": 1306
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.384,
+     "recall": 0.195,
+     "f1": 0.258,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.601,
+     "recall": 0.15,
+     "f1": 0.097,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.653,
+     "recall": 0.195,
+     "f1": 0.125,
+     "support": 10000
+    }
    ]
   },
   "letters_tfidf_dbscan-nogiant_lang": {
    "accuracy": 0.208,
+   "macro_f1": 0.09,
    "header": "Mehrheitszuordnung: 14 Cluster -> 2 Klassen; 4930 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8939,10 +9542,34 @@
      "f1": 0.0,
      "support": 25
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.41,
+     "recall": 0.208,
+     "f1": 0.276,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.233,
+     "recall": 0.115,
+     "f1": 0.09,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.633,
+     "recall": 0.208,
+     "f1": 0.169,
+     "support": 10000
+    }
    ]
   },
   "letters_tfidf_svd50_dbscan-knee_author": {
    "accuracy": 0.563,
+   "macro_f1": 0.2,
    "header": "Mehrheitszuordnung: 2 Cluster -> 2 Klassen; 119 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -8994,10 +9621,34 @@
      "f1": 0.0,
      "support": 1306
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.57,
+     "recall": 0.563,
+     "f1": 0.566,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.16,
+     "recall": 0.282,
+     "f1": 0.2,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.356,
+     "recall": 0.563,
+     "f1": 0.428,
+     "support": 10000
+    }
    ]
   },
   "letters_tfidf_svd50_dbscan-knee_lang": {
    "accuracy": 0.8,
+   "macro_f1": 0.291,
    "header": "Mehrheitszuordnung: 2 Cluster -> 2 Klassen; 119 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -9042,10 +9693,34 @@
      "f1": 0.0,
      "support": 25
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.81,
+     "recall": 0.8,
+     "f1": 0.805,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.267,
+     "recall": 0.329,
+     "f1": 0.291,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.688,
+     "recall": 0.8,
+     "f1": 0.732,
+     "support": 10000
+    }
    ]
   },
   "letters_tfidf_svd50_dbscan-nogiant_author": {
    "accuracy": 0.552,
+   "macro_f1": 0.198,
    "header": "Mehrheitszuordnung: 3 Cluster -> 2 Klassen; 265 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -9097,10 +9772,34 @@
      "f1": 0.0,
      "support": 1306
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.567,
+     "recall": 0.552,
+     "f1": 0.56,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.16,
+     "recall": 0.278,
+     "f1": 0.198,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.355,
+     "recall": 0.552,
+     "f1": 0.424,
+     "support": 10000
+    }
    ]
   },
   "letters_tfidf_svd50_dbscan-nogiant_lang": {
    "accuracy": 0.786,
+   "macro_f1": 0.289,
    "header": "Mehrheitszuordnung: 3 Cluster -> 2 Klassen; 265 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
    "rows": [
     {
@@ -9145,9 +9844,2619 @@
      "f1": 0.0,
      "support": 25
     }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.807,
+     "recall": 0.786,
+     "f1": 0.797,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.267,
+     "recall": 0.325,
+     "f1": 0.289,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.688,
+     "recall": 0.786,
+     "f1": 0.725,
+     "support": 10000
+    }
+   ]
+  },
+  "news_emb_dbscan-knee_category": {
+   "accuracy": 0.169,
+   "macro_f1": 0.009,
+   "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 32 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "ARTS & CULTURE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 56
+    },
+    {
+     "class": "BLACK VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 238
+    },
+    {
+     "class": "BUSINESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 309
+    },
+    {
+     "class": "COLLEGE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 47
+    },
+    {
+     "class": "COMEDY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 255
+    },
+    {
+     "class": "CRIME",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 173
+    },
+    {
+     "class": "CULTURE & ARTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 113
+    },
+    {
+     "class": "DIVORCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "EDUCATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58
+    },
+    {
+     "class": "ENTERTAINMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 843
+    },
+    {
+     "class": "ENVIRONMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 197
+    },
+    {
+     "class": "FIFTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 77
+    },
+    {
+     "class": "GOOD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 80
+    },
+    {
+     "class": "HEALTHY LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 332
+    },
+    {
+     "class": "HOME & LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 201
+    },
+    {
+     "class": "IMPACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 156
+    },
+    {
+     "class": "MEDIA",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 128
+    },
+    {
+     "class": "MONEY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 76
+    },
+    {
+     "class": "PARENTING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 652
+    },
+    {
+     "class": "POLITICS",
+     "precision": 0.17,
+     "recall": 0.999,
+     "f1": 0.29,
+     "support": 1695
+    },
+    {
+     "class": "QUEER VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 319
+    },
+    {
+     "class": "RELIGION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 138
+    },
+    {
+     "class": "SCIENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 105
+    },
+    {
+     "class": "SPORTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 261
+    },
+    {
+     "class": "STYLE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 104
+    },
+    {
+     "class": "STYLE & BEAUTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 461
+    },
+    {
+     "class": "TASTE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 396
+    },
+    {
+     "class": "TECH",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 98
+    },
+    {
+     "class": "TRAVEL",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 498
+    },
+    {
+     "class": "WEDDINGS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "WEIRD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 122
+    },
+    {
+     "class": "WELLNESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 867
+    },
+    {
+     "class": "WOMEN",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 177
+    },
+    {
+     "class": "WORLD",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 430
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.17,
+     "recall": 0.169,
+     "f1": 0.17,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.005,
+     "recall": 0.029,
+     "f1": 0.009,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.029,
+     "recall": 0.169,
+     "f1": 0.049,
+     "support": 10000
+    }
+   ]
+  },
+  "news_emb_dbscan-nogiant_category": {
+   "accuracy": 0.131,
+   "macro_f1": 0.012,
+   "header": "Mehrheitszuordnung: 2 Cluster -> 2 Klassen; 5002 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "ARTS & CULTURE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 56
+    },
+    {
+     "class": "BLACK VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 238
+    },
+    {
+     "class": "BUSINESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 309
+    },
+    {
+     "class": "COLLEGE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 47
+    },
+    {
+     "class": "COMEDY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 255
+    },
+    {
+     "class": "CRIME",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 173
+    },
+    {
+     "class": "CULTURE & ARTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 113
+    },
+    {
+     "class": "DIVORCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "EDUCATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58
+    },
+    {
+     "class": "ENTERTAINMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 843
+    },
+    {
+     "class": "ENVIRONMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 197
+    },
+    {
+     "class": "FIFTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 77
+    },
+    {
+     "class": "GOOD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 80
+    },
+    {
+     "class": "HEALTHY LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 332
+    },
+    {
+     "class": "HOME & LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 201
+    },
+    {
+     "class": "IMPACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 156
+    },
+    {
+     "class": "MEDIA",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 128
+    },
+    {
+     "class": "MONEY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 76
+    },
+    {
+     "class": "PARENTING",
+     "precision": 0.714,
+     "recall": 0.008,
+     "f1": 0.015,
+     "support": 652
+    },
+    {
+     "class": "POLITICS",
+     "precision": 0.261,
+     "recall": 0.769,
+     "f1": 0.39,
+     "support": 1695
+    },
+    {
+     "class": "QUEER VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 319
+    },
+    {
+     "class": "RELIGION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 138
+    },
+    {
+     "class": "SCIENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 105
+    },
+    {
+     "class": "SPORTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 261
+    },
+    {
+     "class": "STYLE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 104
+    },
+    {
+     "class": "STYLE & BEAUTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 461
+    },
+    {
+     "class": "TASTE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 396
+    },
+    {
+     "class": "TECH",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 98
+    },
+    {
+     "class": "TRAVEL",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 498
+    },
+    {
+     "class": "WEDDINGS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "WEIRD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 122
+    },
+    {
+     "class": "WELLNESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 867
+    },
+    {
+     "class": "WOMEN",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 177
+    },
+    {
+     "class": "WORLD",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 430
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.262,
+     "recall": 0.131,
+     "f1": 0.175,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.029,
+     "recall": 0.023,
+     "f1": 0.012,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.091,
+     "recall": 0.131,
+     "f1": 0.067,
+     "support": 10000
+    }
+   ]
+  },
+  "news_emb_pca50_dbscan-knee_category": {
+   "accuracy": 0.169,
+   "macro_f1": 0.009,
+   "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 14 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "ARTS & CULTURE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 56
+    },
+    {
+     "class": "BLACK VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 238
+    },
+    {
+     "class": "BUSINESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 309
+    },
+    {
+     "class": "COLLEGE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 47
+    },
+    {
+     "class": "COMEDY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 255
+    },
+    {
+     "class": "CRIME",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 173
+    },
+    {
+     "class": "CULTURE & ARTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 113
+    },
+    {
+     "class": "DIVORCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "EDUCATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58
+    },
+    {
+     "class": "ENTERTAINMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 843
+    },
+    {
+     "class": "ENVIRONMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 197
+    },
+    {
+     "class": "FIFTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 77
+    },
+    {
+     "class": "GOOD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 80
+    },
+    {
+     "class": "HEALTHY LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 332
+    },
+    {
+     "class": "HOME & LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 201
+    },
+    {
+     "class": "IMPACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 156
+    },
+    {
+     "class": "MEDIA",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 128
+    },
+    {
+     "class": "MONEY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 76
+    },
+    {
+     "class": "PARENTING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 652
+    },
+    {
+     "class": "POLITICS",
+     "precision": 0.17,
+     "recall": 0.999,
+     "f1": 0.29,
+     "support": 1695
+    },
+    {
+     "class": "QUEER VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 319
+    },
+    {
+     "class": "RELIGION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 138
+    },
+    {
+     "class": "SCIENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 105
+    },
+    {
+     "class": "SPORTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 261
+    },
+    {
+     "class": "STYLE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 104
+    },
+    {
+     "class": "STYLE & BEAUTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 461
+    },
+    {
+     "class": "TASTE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 396
+    },
+    {
+     "class": "TECH",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 98
+    },
+    {
+     "class": "TRAVEL",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 498
+    },
+    {
+     "class": "WEDDINGS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "WEIRD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 122
+    },
+    {
+     "class": "WELLNESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 867
+    },
+    {
+     "class": "WOMEN",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 177
+    },
+    {
+     "class": "WORLD",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 430
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.17,
+     "recall": 0.169,
+     "f1": 0.169,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.005,
+     "recall": 0.029,
+     "f1": 0.009,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.029,
+     "recall": 0.169,
+     "f1": 0.049,
+     "support": 10000
+    }
+   ]
+  },
+  "news_emb_pca50_dbscan-nogiant_category": {
+   "accuracy": 0.117,
+   "macro_f1": 0.023,
+   "header": "Mehrheitszuordnung: 13 Cluster -> 7 Klassen; 5341 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "ARTS & CULTURE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 56
+    },
+    {
+     "class": "BLACK VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 238
+    },
+    {
+     "class": "BUSINESS",
+     "precision": 0.607,
+     "recall": 0.055,
+     "f1": 0.101,
+     "support": 309
+    },
+    {
+     "class": "COLLEGE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 47
+    },
+    {
+     "class": "COMEDY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 255
+    },
+    {
+     "class": "CRIME",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 173
+    },
+    {
+     "class": "CULTURE & ARTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 113
+    },
+    {
+     "class": "DIVORCE",
+     "precision": 0.909,
+     "recall": 0.059,
+     "f1": 0.111,
+     "support": 169
+    },
+    {
+     "class": "EDUCATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58
+    },
+    {
+     "class": "ENTERTAINMENT",
+     "precision": 0.788,
+     "recall": 0.031,
+     "f1": 0.059,
+     "support": 843
+    },
+    {
+     "class": "ENVIRONMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 197
+    },
+    {
+     "class": "FIFTY",
+     "precision": 0.222,
+     "recall": 0.026,
+     "f1": 0.047,
+     "support": 77
+    },
+    {
+     "class": "GOOD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 80
+    },
+    {
+     "class": "HEALTHY LIVING",
+     "precision": 0.432,
+     "recall": 0.048,
+     "f1": 0.087,
+     "support": 332
+    },
+    {
+     "class": "HOME & LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 201
+    },
+    {
+     "class": "IMPACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 156
+    },
+    {
+     "class": "MEDIA",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 128
+    },
+    {
+     "class": "MONEY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 76
+    },
+    {
+     "class": "PARENTING",
+     "precision": 0.833,
+     "recall": 0.015,
+     "f1": 0.03,
+     "support": 652
+    },
+    {
+     "class": "POLITICS",
+     "precision": 0.241,
+     "recall": 0.644,
+     "f1": 0.351,
+     "support": 1695
+    },
+    {
+     "class": "QUEER VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 319
+    },
+    {
+     "class": "RELIGION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 138
+    },
+    {
+     "class": "SCIENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 105
+    },
+    {
+     "class": "SPORTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 261
+    },
+    {
+     "class": "STYLE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 104
+    },
+    {
+     "class": "STYLE & BEAUTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 461
+    },
+    {
+     "class": "TASTE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 396
+    },
+    {
+     "class": "TECH",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 98
+    },
+    {
+     "class": "TRAVEL",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 498
+    },
+    {
+     "class": "WEDDINGS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "WEIRD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 122
+    },
+    {
+     "class": "WELLNESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 867
+    },
+    {
+     "class": "WOMEN",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 177
+    },
+    {
+     "class": "WORLD",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 430
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.252,
+     "recall": 0.117,
+     "f1": 0.16,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.119,
+     "recall": 0.026,
+     "f1": 0.023,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.212,
+     "recall": 0.117,
+     "f1": 0.075,
+     "support": 10000
+    }
+   ]
+  },
+  "news_tfidf_dbscan-knee_category": {
+   "accuracy": 0.17,
+   "macro_f1": 0.009,
+   "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 2 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "ARTS & CULTURE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 56
+    },
+    {
+     "class": "BLACK VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 238
+    },
+    {
+     "class": "BUSINESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 309
+    },
+    {
+     "class": "COLLEGE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 47
+    },
+    {
+     "class": "COMEDY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 255
+    },
+    {
+     "class": "CRIME",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 173
+    },
+    {
+     "class": "CULTURE & ARTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 113
+    },
+    {
+     "class": "DIVORCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "EDUCATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58
+    },
+    {
+     "class": "ENTERTAINMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 843
+    },
+    {
+     "class": "ENVIRONMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 197
+    },
+    {
+     "class": "FIFTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 77
+    },
+    {
+     "class": "GOOD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 80
+    },
+    {
+     "class": "HEALTHY LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 332
+    },
+    {
+     "class": "HOME & LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 201
+    },
+    {
+     "class": "IMPACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 156
+    },
+    {
+     "class": "MEDIA",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 128
+    },
+    {
+     "class": "MONEY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 76
+    },
+    {
+     "class": "PARENTING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 652
+    },
+    {
+     "class": "POLITICS",
+     "precision": 0.17,
+     "recall": 1.0,
+     "f1": 0.29,
+     "support": 1695
+    },
+    {
+     "class": "QUEER VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 319
+    },
+    {
+     "class": "RELIGION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 138
+    },
+    {
+     "class": "SCIENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 105
+    },
+    {
+     "class": "SPORTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 261
+    },
+    {
+     "class": "STYLE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 104
+    },
+    {
+     "class": "STYLE & BEAUTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 461
+    },
+    {
+     "class": "TASTE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 396
+    },
+    {
+     "class": "TECH",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 98
+    },
+    {
+     "class": "TRAVEL",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 498
+    },
+    {
+     "class": "WEDDINGS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "WEIRD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 122
+    },
+    {
+     "class": "WELLNESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 867
+    },
+    {
+     "class": "WOMEN",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 177
+    },
+    {
+     "class": "WORLD",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 430
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.17,
+     "recall": 0.17,
+     "f1": 0.17,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.005,
+     "recall": 0.029,
+     "f1": 0.009,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.029,
+     "recall": 0.17,
+     "f1": 0.049,
+     "support": 10000
+    }
+   ]
+  },
+  "news_tfidf_dbscan-nogiant_category": {
+   "accuracy": 0.117,
+   "macro_f1": 0.024,
+   "header": "Mehrheitszuordnung: 34 Cluster -> 13 Klassen; 5217 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "ARTS & CULTURE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 56
+    },
+    {
+     "class": "BLACK VOICES",
+     "precision": 0.312,
+     "recall": 0.021,
+     "f1": 0.039,
+     "support": 238
+    },
+    {
+     "class": "BUSINESS",
+     "precision": 0.308,
+     "recall": 0.013,
+     "f1": 0.025,
+     "support": 309
+    },
+    {
+     "class": "COLLEGE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 47
+    },
+    {
+     "class": "COMEDY",
+     "precision": 0.167,
+     "recall": 0.004,
+     "f1": 0.008,
+     "support": 255
+    },
+    {
+     "class": "CRIME",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 173
+    },
+    {
+     "class": "CULTURE & ARTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 113
+    },
+    {
+     "class": "DIVORCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "EDUCATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58
+    },
+    {
+     "class": "ENTERTAINMENT",
+     "precision": 0.475,
+     "recall": 0.034,
+     "f1": 0.064,
+     "support": 843
+    },
+    {
+     "class": "ENVIRONMENT",
+     "precision": 0.25,
+     "recall": 0.015,
+     "f1": 0.029,
+     "support": 197
+    },
+    {
+     "class": "FIFTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 77
+    },
+    {
+     "class": "GOOD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 80
+    },
+    {
+     "class": "HEALTHY LIVING",
+     "precision": 0.292,
+     "recall": 0.021,
+     "f1": 0.039,
+     "support": 332
+    },
+    {
+     "class": "HOME & LIVING",
+     "precision": 0.545,
+     "recall": 0.06,
+     "f1": 0.108,
+     "support": 201
+    },
+    {
+     "class": "IMPACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 156
+    },
+    {
+     "class": "MEDIA",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 128
+    },
+    {
+     "class": "MONEY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 76
+    },
+    {
+     "class": "PARENTING",
+     "precision": 0.406,
+     "recall": 0.02,
+     "f1": 0.038,
+     "support": 652
+    },
+    {
+     "class": "POLITICS",
+     "precision": 0.236,
+     "recall": 0.629,
+     "f1": 0.343,
+     "support": 1695
+    },
+    {
+     "class": "QUEER VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 319
+    },
+    {
+     "class": "RELIGION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 138
+    },
+    {
+     "class": "SCIENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 105
+    },
+    {
+     "class": "SPORTS",
+     "precision": 0.667,
+     "recall": 0.023,
+     "f1": 0.044,
+     "support": 261
+    },
+    {
+     "class": "STYLE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 104
+    },
+    {
+     "class": "STYLE & BEAUTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 461
+    },
+    {
+     "class": "TASTE",
+     "precision": 0.333,
+     "recall": 0.008,
+     "f1": 0.015,
+     "support": 396
+    },
+    {
+     "class": "TECH",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 98
+    },
+    {
+     "class": "TRAVEL",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 498
+    },
+    {
+     "class": "WEDDINGS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "WEIRD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 122
+    },
+    {
+     "class": "WELLNESS",
+     "precision": 0.471,
+     "recall": 0.018,
+     "f1": 0.036,
+     "support": 867
+    },
+    {
+     "class": "WOMEN",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 177
+    },
+    {
+     "class": "WORLD",
+     "precision": 0.5,
+     "recall": 0.019,
+     "f1": 0.036,
+     "support": 430
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.245,
+     "recall": 0.117,
+     "f1": 0.159,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.146,
+     "recall": 0.026,
+     "f1": 0.024,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.246,
+     "recall": 0.117,
+     "f1": 0.078,
+     "support": 10000
+    }
+   ]
+  },
+  "news_tfidf_svd50_dbscan-knee_category": {
+   "accuracy": 0.169,
+   "macro_f1": 0.009,
+   "header": "Mehrheitszuordnung: 1 Cluster -> 1 Klassen; 23 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "ARTS & CULTURE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 56
+    },
+    {
+     "class": "BLACK VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 238
+    },
+    {
+     "class": "BUSINESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 309
+    },
+    {
+     "class": "COLLEGE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 47
+    },
+    {
+     "class": "COMEDY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 255
+    },
+    {
+     "class": "CRIME",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 173
+    },
+    {
+     "class": "CULTURE & ARTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 113
+    },
+    {
+     "class": "DIVORCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "EDUCATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58
+    },
+    {
+     "class": "ENTERTAINMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 843
+    },
+    {
+     "class": "ENVIRONMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 197
+    },
+    {
+     "class": "FIFTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 77
+    },
+    {
+     "class": "GOOD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 80
+    },
+    {
+     "class": "HEALTHY LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 332
+    },
+    {
+     "class": "HOME & LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 201
+    },
+    {
+     "class": "IMPACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 156
+    },
+    {
+     "class": "MEDIA",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 128
+    },
+    {
+     "class": "MONEY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 76
+    },
+    {
+     "class": "PARENTING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 652
+    },
+    {
+     "class": "POLITICS",
+     "precision": 0.17,
+     "recall": 0.999,
+     "f1": 0.29,
+     "support": 1695
+    },
+    {
+     "class": "QUEER VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 319
+    },
+    {
+     "class": "RELIGION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 138
+    },
+    {
+     "class": "SCIENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 105
+    },
+    {
+     "class": "SPORTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 261
+    },
+    {
+     "class": "STYLE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 104
+    },
+    {
+     "class": "STYLE & BEAUTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 461
+    },
+    {
+     "class": "TASTE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 396
+    },
+    {
+     "class": "TECH",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 98
+    },
+    {
+     "class": "TRAVEL",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 498
+    },
+    {
+     "class": "WEDDINGS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "WEIRD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 122
+    },
+    {
+     "class": "WELLNESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 867
+    },
+    {
+     "class": "WOMEN",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 177
+    },
+    {
+     "class": "WORLD",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 430
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.17,
+     "recall": 0.169,
+     "f1": 0.169,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.005,
+     "recall": 0.029,
+     "f1": 0.009,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.029,
+     "recall": 0.169,
+     "f1": 0.049,
+     "support": 10000
+    }
+   ]
+  },
+  "news_tfidf_svd50_dbscan-nogiant_category": {
+   "accuracy": 0.107,
+   "macro_f1": 0.02,
+   "header": "Mehrheitszuordnung: 9 Cluster -> 6 Klassen; 5185 Rauschpunkte als 'RAUSCHEN' vorhergesagt (zählen als Fehler).",
+   "rows": [
+    {
+     "class": "ARTS & CULTURE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 56
+    },
+    {
+     "class": "BLACK VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 238
+    },
+    {
+     "class": "BUSINESS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 309
+    },
+    {
+     "class": "COLLEGE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 47
+    },
+    {
+     "class": "COMEDY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 255
+    },
+    {
+     "class": "CRIME",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 173
+    },
+    {
+     "class": "CULTURE & ARTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 113
+    },
+    {
+     "class": "DIVORCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "EDUCATION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 58
+    },
+    {
+     "class": "ENTERTAINMENT",
+     "precision": 0.148,
+     "recall": 0.011,
+     "f1": 0.02,
+     "support": 843
+    },
+    {
+     "class": "ENVIRONMENT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 197
+    },
+    {
+     "class": "FIFTY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 77
+    },
+    {
+     "class": "GOOD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 80
+    },
+    {
+     "class": "HEALTHY LIVING",
+     "precision": 0.143,
+     "recall": 0.006,
+     "f1": 0.012,
+     "support": 332
+    },
+    {
+     "class": "HOME & LIVING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 201
+    },
+    {
+     "class": "IMPACT",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 156
+    },
+    {
+     "class": "MEDIA",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 128
+    },
+    {
+     "class": "MONEY",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 76
+    },
+    {
+     "class": "PARENTING",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 652
+    },
+    {
+     "class": "POLITICS",
+     "precision": 0.214,
+     "recall": 0.562,
+     "f1": 0.31,
+     "support": 1695
+    },
+    {
+     "class": "QUEER VOICES",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 319
+    },
+    {
+     "class": "RELIGION",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 138
+    },
+    {
+     "class": "SCIENCE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 105
+    },
+    {
+     "class": "SPORTS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 261
+    },
+    {
+     "class": "STYLE",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 104
+    },
+    {
+     "class": "STYLE & BEAUTY",
+     "precision": 0.694,
+     "recall": 0.108,
+     "f1": 0.188,
+     "support": 461
+    },
+    {
+     "class": "TASTE",
+     "precision": 0.217,
+     "recall": 0.025,
+     "f1": 0.045,
+     "support": 396
+    },
+    {
+     "class": "TECH",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 98
+    },
+    {
+     "class": "TRAVEL",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 498
+    },
+    {
+     "class": "WEDDINGS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 169
+    },
+    {
+     "class": "WEIRD NEWS",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 122
+    },
+    {
+     "class": "WELLNESS",
+     "precision": 0.28,
+     "recall": 0.057,
+     "f1": 0.094,
+     "support": 867
+    },
+    {
+     "class": "WOMEN",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 177
+    },
+    {
+     "class": "WORLD",
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 430
+    }
+   ],
+   "averages": [
+    {
+     "class": "micro avg",
+     "precision": 0.223,
+     "recall": 0.107,
+     "f1": 0.145,
+     "support": 10000
+    },
+    {
+     "class": "macro avg",
+     "precision": 0.05,
+     "recall": 0.023,
+     "f1": 0.02,
+     "support": 10000
+    },
+    {
+     "class": "weighted avg",
+     "precision": 0.118,
+     "recall": 0.107,
+     "f1": 0.073,
+     "support": 10000
+    }
    ]
   }
  },
+ "confusion": {
+  "letters": {
+   "stem": "letters_tfidf_svd50_dbscan-nogiant_author",
+   "rule": "nogiant",
+   "label": "author",
+   "index": [
+    "Franz Kafka",
+    "Friedrich Schiller",
+    "Henrik Ibsen",
+    "James Joyce",
+    "Johann Wolfgang von Goethe",
+    "Virginia Woolf",
+    "Wilhelm Busch"
+   ],
+   "columns": [
+    "Henrik Ibsen",
+    "RAUSCHEN",
+    "Virginia Woolf"
+   ],
+   "values": [
+    [
+     581,
+     2,
+     0
+    ],
+    [
+     526,
+     1,
+     0
+    ],
+    [
+     1835,
+     9,
+     6
+    ],
+    [
+     5,
+     52,
+     1359
+    ],
+    [
+     443,
+     1,
+     0
+    ],
+    [
+     0,
+     188,
+     3686
+    ],
+    [
+     1294,
+     12,
+     0
+    ]
+   ]
+  },
+  "news": {
+   "stem": "news_tfidf_svd50_dbscan-nogiant_category",
+   "rule": "nogiant",
+   "label": "category",
+   "index": [
+    "ARTS & CULTURE",
+    "BLACK VOICES",
+    "BUSINESS",
+    "COLLEGE",
+    "COMEDY",
+    "CRIME",
+    "CULTURE & ARTS",
+    "DIVORCE",
+    "EDUCATION",
+    "ENTERTAINMENT",
+    "ENVIRONMENT",
+    "FIFTY",
+    "GOOD NEWS",
+    "HEALTHY LIVING",
+    "HOME & LIVING",
+    "IMPACT",
+    "MEDIA",
+    "MONEY",
+    "PARENTING",
+    "POLITICS",
+    "QUEER VOICES",
+    "RELIGION",
+    "SCIENCE",
+    "SPORTS",
+    "STYLE",
+    "STYLE & BEAUTY",
+    "TASTE",
+    "TECH",
+    "TRAVEL",
+    "WEDDINGS",
+    "WEIRD NEWS",
+    "WELLNESS",
+    "WOMEN",
+    "WORLD"
+   ],
+   "columns": [
+    "ENTERTAINMENT",
+    "HEALTHY LIVING",
+    "POLITICS",
+    "RAUSCHEN",
+    "STYLE & BEAUTY",
+    "TASTE",
+    "WELLNESS"
+   ],
+   "values": [
+    [
+     0,
+     0,
+     23,
+     33,
+     0,
+     0,
+     0
+    ],
+    [
+     6,
+     0,
+     103,
+     125,
+     0,
+     1,
+     3
+    ],
+    [
+     2,
+     0,
+     125,
+     178,
+     0,
+     3,
+     1
+    ],
+    [
+     0,
+     0,
+     16,
+     29,
+     0,
+     0,
+     2
+    ],
+    [
+     2,
+     1,
+     115,
+     133,
+     0,
+     1,
+     3
+    ],
+    [
+     1,
+     0,
+     112,
+     60,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     59,
+     50,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     52,
+     112,
+     3,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     21,
+     37,
+     0,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     460,
+     367,
+     0,
+     1,
+     6
+    ],
+    [
+     1,
+     0,
+     88,
+     106,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     24,
+     50,
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     40,
+     39,
+     0,
+     0,
+     0
+    ],
+    [
+     5,
+     2,
+     134,
+     177,
+     0,
+     3,
+     11
+    ],
+    [
+     2,
+     0,
+     61,
+     129,
+     5,
+     2,
+     2
+    ],
+    [
+     1,
+     0,
+     51,
+     96,
+     0,
+     2,
+     6
+    ],
+    [
+     2,
+     1,
+     75,
+     50,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     30,
+     45,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     1,
+     197,
+     428,
+     0,
+     6,
+     18
+    ],
+    [
+     9,
+     1,
+     953,
+     718,
+     2,
+     0,
+     12
+    ],
+    [
+     5,
+     0,
+     154,
+     150,
+     2,
+     4,
+     4
+    ],
+    [
+     0,
+     0,
+     60,
+     67,
+     1,
+     1,
+     9
+    ],
+    [
+     0,
+     0,
+     51,
+     54,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     1,
+     148,
+     104,
+     0,
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     64,
+     39,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     134,
+     265,
+     50,
+     2,
+     8
+    ],
+    [
+     1,
+     2,
+     146,
+     228,
+     0,
+     10,
+     9
+    ],
+    [
+     1,
+     0,
+     50,
+     47,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     206,
+     282,
+     0,
+     2,
+     7
+    ],
+    [
+     0,
+     0,
+     48,
+     105,
+     9,
+     0,
+     7
+    ],
+    [
+     0,
+     0,
+     60,
+     60,
+     0,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     250,
+     562,
+     0,
+     2,
+     49
+    ],
+    [
+     1,
+     0,
+     66,
+     105,
+     0,
+     1,
+     4
+    ],
+    [
+     1,
+     0,
+     271,
+     155,
+     0,
+     0,
+     3
+    ]
+   ]
+  },
+  "imdb": {
+   "stem": "imdb_tfidf_svd50_dbscan-nogiant_sentiment",
+   "rule": "nogiant",
+   "label": "sentiment",
+   "index": [
+    "negative",
+    "positive"
+   ],
+   "columns": [
+    "RAUSCHEN",
+    "negative",
+    "positive"
+   ],
+   "values": [
+    [
+     2566,
+     2482,
+     5
+    ],
+    [
+     2594,
+     2331,
+     22
+    ]
+   ]
+  }
+ },
+ "gold_silhouette": null,
  "runtime": [
   {
    "corpus": "imdb",

@@ -12,3 +12,6 @@ __pycache__/
 smoke_test/
 node_modules/
 .pytest_cache/
+
+# macOS-Finder
+.DS_Store

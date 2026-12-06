@@ -87,6 +87,31 @@ for c, lab in MAIN.items():
         lines.append(f"| {CORPUS_NAMES[c]} | {NAMES[rep]} | {len(sw)} | {f(rs)} | {f(ra)} |")
 lines.append("")
 
+GOLD = R / "gold_silhouette.csv"
+if GOLD.exists():
+    G = pd.read_csv(GOLD)
+    lines += ["## Silhouette der Goldklassen im Vergleich zu den gefundenen Clustern", "",
+              "Silhouette der Goldklassen: `silhouette_score(D, y, metric=\"precomputed\")` mit den Goldlabels als Clustering, "
+              "über alle 10.000 Texte (Kosinusdistanz). DBSCAN und K-Means wie oben: Silhouette nur über geclusterte Texte, "
+              "Rauschanteil in Klammern.", "",
+              "| Korpus | Repräsentation | Goldlabel | Klassen | Silhouette Goldklassen | DBSCAN, Knick-ε | DBSCAN, Regel ≤ 50 % | K-Means (Oracle-k) |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for c in MAIN:
+        for rep in ORDER:
+            for g in G[(G.corpus == c) & (G.representation == rep)].sort_values("label").itertuples():
+                cells = []
+                for method, params in (("dbscan", {"min_samples": 10, "eps_rule": "knee"}),
+                                       ("dbscan", {"eps_rule": "largest_cluster<=50%"})):
+                    d = pick(c, rep, method, g.label, **params)
+                    cells.append("–" if d.empty else f"{f(d.iloc[0].silhouette_clustered)} ({pct(d.iloc[0].noise_ratio)})")
+                km = pick(c, rep, "kmeans", g.label)
+                cells.append("–" if km.empty else f(km.silhouette_clustered.mean()))
+                lines.append(f"| {CORPUS_NAMES[c]} | {NAMES[rep]} | {LABEL_NAMES[g.label]} | {g.n_classes} | "
+                             f"**{f(g.silhouette_gold, 3)}** | " + " | ".join(cells) + " |")
+    lines.append("")
+else:
+    print("Hinweis: results/gold_silhouette.csv fehlt; python run_experiments.py --gold-silhouette-only")
+
 lines += ["## Stabilität von DBSCAN (5 Teilstichproben à 80 %)", "",
           "ARI zwischen dem Lauf auf der Teilstichprobe und dem vollen Lauf, auf denselben Texten.", "",
           "| Korpus | Repräsentation | ε-Regel | ARI Mittel | ARI Std. |", "| --- | --- | --- | --- | --- |"]

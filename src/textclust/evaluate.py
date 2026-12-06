@@ -42,6 +42,15 @@ def internal(D: np.ndarray, labels: np.ndarray, sample_size: int | None = None, 
     }
 
 
+def gold_silhouette(D: np.ndarray, y_true: np.ndarray, sample_size: int | None = None, seed: int = 0) -> float:
+    """Silhouette der Goldklassen: die Goldlabels als Clustering, über alle Texte (es gibt kein Rauschen).
+
+    Der Wert zeigt, wie kompakt und getrennt die echten Klassen im Merkmalsraum liegen,
+    und ist damit der Vergleichsmaßstab für die Silhouette der gefundenen Cluster.
+    """
+    return _silhouette(D, np.asarray(y_true), sample_size, seed)
+
+
 def _external(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     h, c, v = metrics.homogeneity_completeness_v_measure(y_true, y_pred)
     return {

@@ -41,12 +41,12 @@ OPTICS ordnet die Punkte so, dass dichte Bereiche nebeneinanderliegen, und speic
 
 ### 2.4 Textrepräsentationen
 
-- **TF-IDF:** Wort-Uni- und Bigramme, min_df = 5, max_df = 0,5, sublineare Termfrequenz, L2-Normierung, höchstens 50.000 Merkmale. Bewusst ohne Stoppwortliste, damit die drei Sprachen der Briefe gleich behandelt werden.
+- **TF-IDF:** Wort-Uni- und Bigramme, min_df = 5, max_df = 0,5, sublineare Termfrequenz, L2-Normierung, höchstens 50.000 Merkmale (bei den Briefen bleiben 21.555 Dimensionen). Bewusst ohne Stoppwortliste, damit die drei Sprachen der Briefe gleich behandelt werden.
 - **TF-IDF + SVD:** TruncatedSVD auf 50 Dimensionen (latente semantische Analyse; Deerwester et al. 1990), danach L2-Normierung.
-- **Sentence-Embeddings:** `intfloat/multilingual-e5-base` (Wang et al. 2024) mit dem Präfix „query: “, maximal 512 Token, normalisiert; 768 Dimensionen. Das Modell ist mehrsprachig und wurde auf MTEB/MMTEB-Aufgaben einschließlich Clustering evaluiert (Muennighoff et al. 2023; Enevoldsen et al. 2025).
+- **Sentence-Embeddings** (Reimers & Gurevych 2019): `intfloat/multilingual-e5-base` (Wang et al. 2024) mit dem Präfix „query: “, maximal 512 Token, normalisiert; 768 Dimensionen. Das Modell ist mehrsprachig und wurde auf MTEB/MMTEB-Aufgaben einschließlich Clustering evaluiert (Muennighoff et al. 2023; Enevoldsen et al. 2025).
 - **Embeddings + PCA:** PCA auf 50 Dimensionen, danach L2-Normierung.
 
-Alle Verfahren verwenden die **Kosinusdistanz**. DBSCAN, HDBSCAN und der Silhouette Score arbeiten auf derselben vorab berechneten Distanzmatrix; OPTICS berechnet dieselben Kosinusdistanzen direkt, weil scikit-learn bei vorab berechneten Matrizen für jede Nachbarschaftsanfrage die ganze Matrix erneut prüft.
+Alle Verfahren und Maße stammen aus scikit-learn (Pedregosa et al. 2011) und verwenden die **Kosinusdistanz**. DBSCAN, HDBSCAN und der Silhouette Score arbeiten auf derselben vorab berechneten Distanzmatrix; OPTICS berechnet dieselben Kosinusdistanzen direkt, weil scikit-learn bei vorab berechneten Matrizen für jede Nachbarschaftsanfrage die ganze Matrix erneut prüft.
 
 ## 3 Daten und Versuchsaufbau
 
@@ -58,7 +58,7 @@ Alle Verfahren verwenden die **Kosinusdistanz**. DBSCAN, HDBSCAN und der Silhoue
 
 Die Stichproben sind zufällig (Seed 42) und **nicht stratifiziert**, weil eine Stratifizierung bereits die Labels benutzen würde. Alle Verfahren sehen pro Korpus exakt dieselben Texte; die Indizes liegen in `results/samples/`. Die Datensätze wurden beim Laden gegen das Datenmanifest geprüft (Größe, Felder, Klassenzahl). Auffällig ist die enge Kopplung von Autor und Sprache in den Briefen: Woolf schreibt zu 99,96 % Englisch, Busch zu 99,9 % Deutsch, Ibsen zu 93,5 % Dänisch; Kafka, Schiller, Goethe und Busch schreiben alle Deutsch.
 
-**Evaluation.** Intern: Silhouette Score (Rousseeuw 1987) mit Kosinusdistanz, einmal nur über geclusterte Texte und einmal mit Rauschen als eigener Gruppe; dazu Rauschanteil, Clusterzahl, Größe des größten Clusters. Extern: ARI (Hubert & Arabie 1985), AMI (Vinh et al. 2010), Homogeneity, Completeness und V-Measure (Rosenberg & Hirschberg 2007), jeweils über alle Texte (Rauschen als Gruppe „−1“) und nur über geclusterte Texte mit Abdeckung; Kontingenztabellen Cluster × Klasse. Zusätzlich im Format der Seminaranforderung: Klassifikationsbericht und Konfusionsmatrix nach Zuordnung jedes Clusters zu seiner häufigsten Klasse (`results/reports/`). Die Goldlabels werden ausschließlich nach dem Clustering verwendet. Der ε-Sweep mit ARI/AMI ist eine diagnostische Analyse.
+**Evaluation.** Intern: Silhouette Score (Rousseeuw 1987) mit Kosinusdistanz, einmal nur über geclusterte Texte und einmal mit Rauschen als eigener Gruppe; dazu Rauschanteil, Clusterzahl, Größe des größten Clusters. Extern: ARI (Hubert & Arabie 1985), AMI (Vinh et al. 2010), Homogeneity, Completeness und V-Measure (Rosenberg & Hirschberg 2007), jeweils über alle Texte (Rauschen als Gruppe „−1“) und nur über geclusterte Texte mit Abdeckung; Kontingenztabellen Cluster × Klasse. Zusätzlich im Format der Seminaranforderung (vgl. Langer 2025): Klassifikationsbericht und Konfusionsmatrix nach Zuordnung jedes Clusters zu seiner häufigsten Klasse (`results/reports/`). Die Goldlabels werden ausschließlich nach dem Clustering verwendet. Der ε-Sweep mit ARI/AMI ist eine diagnostische Analyse.
 
 **Robustheit.** DBSCAN wird für die bevorzugte ε-Regel auf fünf zufälligen Teilstichproben mit 80 % der Texte wiederholt und per ARI mit dem vollen Lauf auf denselben Texten verglichen. K-Means wird mit fünf Seeds gerechnet.
 
@@ -68,7 +68,7 @@ Alle Zahlen stammen aus `results/summary.csv` und sind in `results/TABELLEN.md` 
 
 ### 4.1 Distanzkonzentration (Voraussetzung für H1)
 
-Auf 200.000 zufälligen Paaren von Briefsegmenten liegt die Kosinusdistanz im vollen TF-IDF-Raum im Mittel bei 0,98 mit einer Standardabweichung von 0,027. Nach SVD auf 50 Dimensionen sinkt der Mittelwert auf 0,81, die Streuung steigt auf 0,24. Die e5-Embeddings liegen eng beieinander (Mittel 0,20, Streuung 0,023); relativ zum Mittelwert streuen sie stärker als TF-IDF, aber deutlich schwächer als nach SVD.
+Auf 200.000 zufälligen Paaren von Briefsegmenten liegt die Kosinusdistanz im vollen TF-IDF-Raum im Mittel bei 0,98 mit einer Standardabweichung von 0,027. Nach SVD auf 50 Dimensionen sinkt der Mittelwert auf 0,81, die Streuung steigt auf 0,24. Die e5-Embeddings liegen eng beieinander (Mittel 0,20, Streuung 0,023); relativ zum Mittelwert streuen sie mit 0,11 aber etwa viermal so stark wie TF-IDF (0,03), wenn auch deutlich schwächer als nach SVD (0,30).
 
 ### 4.2 H1: Dimension
 
@@ -91,7 +91,7 @@ Im vollen Raum liegt der Knick überall dort, wo alle Texte zu einem Cluster ver
 | IMDB | TF-IDF + SVD 50 | 0,36 | −0,55 |
 | IMDB | e5 + PCA 50 | 0,93 | 0,96 |
 
-Spearman-Korrelationen über die ε-Werte des Sweeps mit mindestens zwei Clustern. Die Silhouette ist in allen sechs reduzierten Räumen positiv mit dem Rauschanteil korreliert. Der AMI sinkt dagegen nur dort deutlich, wo es eine echte Klassenstruktur gibt (Briefe, SVD); bei den Nachrichten und bei IMDB liegt er auf sehr niedrigem Niveau (höchstens 0,13) und steigt sogar leicht mit dem Rauschen. Das deutlichste Einzelbeispiel liefert OPTICS auf den Briefen (SVD, ξ = 0,1): 2 Cluster, Silhouette 0,93, 98,7 % Rauschen, AMI gegen den Autor 0,02. H2 ist damit **teilweise gestützt**: Die Silhouette belohnt das Aussortieren von Texten unabhängig davon, ob die verbleibenden Cluster zu den Klassen passen.
+Spearman-Korrelationen über die ε-Werte des Sweeps mit mindestens zwei Clustern. Die Silhouette ist in allen sechs reduzierten Räumen positiv mit dem Rauschanteil korreliert. Für den AMI gibt es dagegen kein einheitliches Muster: Er sinkt mit wachsendem Rauschen nur in zwei Räumen (Briefe · SVD, ρ = −0,83; IMDB · SVD, ρ = −0,55) und steigt in den übrigen vier. Mit vorhandener Klassenstruktur lässt sich das nicht erklären: Bei IMDB · SVD gibt es keine (der AMI bleibt im ganzen Sweep unter 0,01), trotzdem ist ρ negativ; bei den Briefen mit e5 + PCA gibt es eine (AMI bis 0,37), trotzdem ist ρ positiv (0,33). Bei den Nachrichten und bei IMDB liegt der AMI zudem im ganzen Sweep so niedrig (höchstens 0,13), dass das Vorzeichen dort wenig aussagt. Das deutlichste Einzelbeispiel liefert OPTICS auf den Briefen (SVD, ξ = 0,1): 2 Cluster, Silhouette 0,93, 98,7 % Rauschen, AMI gegen den Autor 0,02. H2 ist damit **teilweise gestützt**: Die Silhouette belohnt das Aussortieren von Texten unabhängig davon, ob die verbleibenden Cluster zu den Klassen passen.
 
 ### 4.4 H3: Perspektive
 
@@ -105,7 +105,7 @@ Mit dem Knick-ε (0,230) findet DBSCAN auf TF-IDF + SVD zwei Cluster und 1,2 % R
 | Huffington Post · AMI Kategorie | 0,02 (9 Cluster) | 0,05 (13 Cluster) | 0,06 | 0,35 |
 | IMDB · ARI Sentiment | 0,00 (4 Cluster) | 0,00 (6 Cluster) | 0,03 | 0,58 |
 
-DBSCAN mit der jeweils bevorzugten labelfreien Regel; K-Means mit Oracle-k, Mittel über 5 Seeds (Standardabweichung ≤ 0,01). Mit K-Means steigt der AMI bei den Nachrichten durch die Embeddings um das Sechsfache, mit DBSCAN kaum. IMDB zeigt dasselbe Muster noch deutlicher: K-Means trennt das Sentiment auf e5 + PCA mit einem ARI von 0,58, DBSCAN gar nicht. Auch der diagnostische ε-Sweep erreicht für e5 + PCA höchstens einen AMI von 0,13. Die Themen sind in den Embeddings also vorhanden, bilden aber keine dichten, durch dünne Bereiche getrennten Regionen. H4 ist nur für K-Means gestützt, für DBSCAN nicht.
+DBSCAN mit der jeweils bevorzugten labelfreien Regel; K-Means mit Oracle-k, Mittel über 5 Seeds (Standardabweichung der Werte in dieser Tabelle ≤ 0,01; über alle Labels höchstens 0,023 beim AMI und 0,05 beim ARI, beides Briefe · SVD · Sprache). Mit K-Means steigt der AMI bei den Nachrichten durch die Embeddings um das Sechsfache, mit DBSCAN kaum. IMDB zeigt dasselbe Muster noch deutlicher: K-Means trennt das Sentiment auf e5 + PCA mit einem ARI von 0,58, DBSCAN gar nicht. Auch der diagnostische ε-Sweep erreicht für e5 + PCA höchstens einen AMI von 0,13. Die Themen sind in den Embeddings also vorhanden, bilden aber keine dichten, durch dünne Bereiche getrennten Regionen. H4 ist nur für K-Means gestützt, für DBSCAN nicht.
 
 ### 4.6 Qualitative Analyse
 

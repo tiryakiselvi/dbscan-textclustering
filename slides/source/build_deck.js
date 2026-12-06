@@ -1,6 +1,6 @@
 // Erzeugt slides/DBSCAN_auf_Texten.pptx aus slide_data.json.
 // Alle eigenen Ergebnisse kommen aus results/ (über prepare_slide_data.py). Fest eingetragen sind nur
-// die Korpusbeschreibung (Folie 5) und die Zahlen der Vorjahresgruppe (Folie 3).
+// die Korpusbeschreibung (Folie 5), die Zahlen der Vorjahresgruppe (Folie 3) und die Parameter aus config.yaml als Text.
 //   python slides/source/prepare_slide_data.py
 //   cd slides/source && npm install && node build_deck.js
 
@@ -237,7 +237,7 @@ section("DBSCAN und OPTICS");
   s.addChart(pres.charts.LINE, [{ name: "k-Distanz (k = 10)", labels, values: sv.kdist }, { name: `Knick: ε = ${fmt(sv.knee, 3)}`, labels, values: sv.kdist.map(() => +sv.knee.toFixed(4)) }],
     { x: 0.4, y: 1.0, w: 5.9, h: 4.9, ...AX, chartColors: [INK, GREEN], lineSize: 2, lineDataSymbol: "none", catAxisLabelFrequency: 1, catAxisMajorTickMark: "none", showLegend: true, legendPos: "b",
       showValAxisTitle: true, valAxisTitle: "Kosinusdistanz zum 10. Nachbarn", showCatAxisTitle: true, catAxisTitle: "Texte, sortiert", valAxisLabelFormatCode: "0.0", objectName: "k-Distanz-Graph Briefe" });
-  bullets(s, [[B("MinPts: "), N("Faustregel ≥ Dimension + 1; Ester et al.: 4 für 2D. Wir testen 5, 10, 20.")], [B("Regel 1: "), N("ε am Knick der sortierten k-Distanzen")],
+  bullets(s, [[B("MinPts: "), N("Wir testen 5, 10, 20. Ester et al.: 4 für 2D; die Faustregel ≥ Dimension + 1 ergäbe bei 50 bzw. 768 Dim. 51 bzw. 769.")], [B("Regel 1: "), N("ε am Knick der sortierten k-Distanzen")],
               [B("Regel 2: "), N("größtes ε, bei dem kein Cluster > 50 % der Texte hat (eigene Setzung)")]], { x: 6.5, y: 1.2, w: 3.1, h: 4.6, fontSize: 14 });
   source(s, "Eigene Berechnung: 10.000 Briefsegmente, TF-IDF + SVD (50 Dim.), MinPts = 10; Ester et al. (1996); Schubert et al. (2017).");
 }
@@ -260,7 +260,7 @@ section("Texte und Evaluation");
   const er = D.embedding_run;
   const embLine = er ? `768 Dimensionen, dicht · berechnet auf ${er.device === "cuda" ? "GPU" : "CPU"}` : "768 Dimensionen, dicht";
   const s = content("Texte als Vektoren");
-  card(s, 0.5, 1.1, 4.4, 3.1, "TF-IDF (+ SVD)", "Uni- und Bigramme, min_df = 5, max_df = 0,5\n\n≈ 50.000 Dimensionen, dünn besetzt\n\nVariante: SVD auf 50 Dimensionen (LSA)\n\nTerme direkt interpretierbar", { bodySize: 14 });
+  card(s, 0.5, 1.1, 4.4, 3.1, "TF-IDF (+ SVD)", `Uni- und Bigramme, min_df = 5, max_df = 0,5\n\nhöchstens 50.000 Merkmale (Briefe: ${fmtInt(ILL.tfidf.dims)}), dünn besetzt\n\nVariante: SVD auf 50 Dimensionen (LSA)\n\nTerme direkt interpretierbar`, { bodySize: 14 });
   card(s, 5.1, 1.1, 4.4, 3.1, "Sentence-Embeddings", `multilingual-e5-base\n\n${embLine}\n\nVariante: PCA auf 50 Dimensionen\n\nmehrsprachig: de, en, da im selben Raum`, { bodySize: 14 });
   s.addText([B("Distanz: "), N("Kosinus, d(a, b) = 1 − cos(a, b). Dieselben Distanzen für DBSCAN, HDBSCAN, OPTICS und Silhouette.")],
     { isTextBox: true, x: 0.5, y: 4.5, w: 9, h: 0.6, fontSize: 15, color: INK, margin: 0 });
@@ -277,7 +277,7 @@ section("Texte und Evaluation");
     showCatAxisTitle: true, catAxisTitle: "Kosinusdistanz", objectName: "Distanzverteilung Briefe" });
   stat(s, 6.6, 1.2, 3.0, fmt(t.std, 3), "Streuung der Distanzen\nTF-IDF, voller Raum", MUTED);
   stat(s, 6.6, 2.85, 3.0, fmt(v.std, 2), "Streuung nach SVD\n(50 Dimensionen)");
-  if (e) stat(s, 6.6, 4.5, 3.0, fmt(e.std, 3), "Streuung bei den\ne5-Embeddings", "4A6FA5");
+  if (e) stat(s, 6.6, 4.5, 3.0, fmt(e.std, 3), `Streuung bei den e5-Embeddings\nrelativ ${fmt(e.std / e.mean)} (TF-IDF: ${fmt(t.std / t.mean)})`, "4A6FA5");
   source(s, "Eigene Berechnung: 200.000 zufällige Paare aus 10.000 Briefsegmenten; vgl. Beyer et al. (1999).");
 }
 {
@@ -285,7 +285,7 @@ section("Texte und Evaluation");
   card(s, 0.5, 1.1, 4.4, 2.0, "Intern (ohne Labels)", "s(i) = (b(i) − a(i)) / max(a(i), b(i))\na = mittlere Distanz im eigenen Cluster\nb = zum nächsten fremden Cluster", { bodySize: 14 });
   card(s, 5.1, 1.1, 4.4, 2.0, "Extern (mit Goldlabels)", "ARI, AMI: zufallskorrigiert, 0 ≈ Zufall\nHomogeneity, Completeness, V-Measure\nKontingenztabelle Cluster × Klasse", { bodySize: 14 });
   card(s, 0.5, 3.4, 9.0, 1.75, "Rauschen (Label −1) – zwei Sichten", "Alle Texte: Rauschen zählt als eigene Gruppe.\nNur geclusterte Texte: Rauschen fällt weg, dazu die Abdeckung in %.\nDie Silhouette ist für Rauschen nicht definiert – lässt man es weg, kann der Wert stark steigen.", { bodySize: 14, fill: PALE });
-  s.addText("Zusätzlich im Format der Seminaranforderung: Klassifikationsbericht und Konfusionsmatrix nach Mehrheitszuordnung (Anhang A1).",
+  s.addText("Zusätzlich im Format der Seminaranforderung: Klassifikationsbericht und Konfusionsmatrizen nach Mehrheitszuordnung (Anhang A1, A2).",
     { isTextBox: true, x: 0.5, y: 5.4, w: 9, h: 0.6, fontSize: 13, italic: true, color: MUTED, margin: 0 });
   source(s, "Rousseeuw (1987); Hubert & Arabie (1985); Vinh et al. (2010); Rosenberg & Hirschberg (2007).");
 }
@@ -341,7 +341,17 @@ function sweepChart(s, sw, x, w, title, labKey, yTitle) {
   s.addText("Spearman ρ mit dem Rauschanteil über den ε-Sweep", { isTextBox: true, x: 6.0, y: 1.0, w: 3.6, h: 0.3, fontSize: 11, bold: true, color: INK, margin: 0 });
   s.addTable(rows, { x: 6.0, y: 1.35, w: 3.6, colW: [1.25, 0.85, 0.75, 0.75], ...TBL, fontSize: 11, rowH: 0.3 });
   const h2 = posSil === rowsH2.length && negAmi === rowsH2.length ? "H2 gestützt." : posSil > rowsH2.length / 2 ? "H2 teilweise gestützt: Die Silhouette belohnt Rauschen, ob die Cluster stimmen oder nicht." : "H2 nicht gestützt.";
-  s.addText(`Silhouette steigt mit dem Rauschen in ${posSil} von ${rowsH2.length} Fällen, der AMI sinkt nur in ${negAmi} von ${rowsH2.length}. ${h2}`, { isTextBox: true, x: 6.0, y: 1.45 + 0.3 * (rows.length) + 0.1, w: 3.6, h: 1.6, fontSize: 14, bold: true, color: GREEN, valign: "top", margin: 0 });
+  const yRes = 1.45 + 0.3 * (rows.length) + 0.1;
+  s.addText(`Silhouette steigt mit dem Rauschen in ${posSil} von ${rowsH2.length} Fällen, der AMI sinkt nur in ${negAmi} von ${rowsH2.length}. ${h2}`, { isTextBox: true, x: 6.0, y: yRes, w: 3.6, h: 1.3, fontSize: 13, bold: true, color: GREEN, valign: "top", margin: 0 });
+  // Silhouette der Goldklassen als Maßstab (results/gold_silhouette.csv)
+  const gold = (c, rep, lab) => (D.gold_silhouette || []).find((g) => g.corpus === c && g.representation === rep && g.label === lab);
+  const gs = ["letters", "news", "imdb"].map((c) => [c, gold(c, "tfidf_svd50", MAIN[c])]).filter(([, g]) => g);
+  if (gs.length) {
+    const o = V("letters", "tfidf_svd50", "author", "optics")["0.1"];
+    s.addText([B("Maßstab – Silhouette der Goldklassen "), N("(SVD 50, alle Texte): " + gs.map(([c, g]) => `${CNAME[c]} ${fmt(g.silhouette_gold)}`).join(" · ")
+      + `. OPTICS erreicht ${fmt(o.silhouette_clustered)} bei ${pct(o.noise_ratio, 0)} Rauschen.`)],
+      { isTextBox: true, x: 6.0, y: yRes + 1.35, w: 3.6, h: 1.3, fontSize: 11, color: INK, valign: "top", margin: 0 });
+  }
   source(s, "Eigene Berechnung; nur ε-Werte mit mindestens zwei Clustern; AMI gegen das Hauptlabel.");
 }
 {
@@ -434,7 +444,7 @@ section("Robustheit und Fazit");
 {
   const s = content("Grenzen");
   [["Stichprobe", "10.000 Texte je Korpus; Distanzmatrix wächst quadratisch"], ["ε-Regeln", "Knick und 50-%-Regel sind Heuristiken; die 50-%-Grenze ist unsere Setzung"],
-   ["Oracle-k", "K-Means bekommt k aus den Labels – nur Vergleichsbasis"], ["Repräsentation", "TF-IDF ohne Stoppwortfilter; e5 schneidet lange Texte bei 512 Token ab (IMDB: 16 %)"],
+   ["Oracle-k", "K-Means bekommt k aus den Labels – nur Vergleichsbasis"], ["Repräsentation", "TF-IDF ohne Stoppwortfilter; e5 schneidet lange Texte bei 512 Token ab" + (D.embedding_run && D.embedding_run.corpora.imdb ? ` (IMDB: ${pct(D.embedding_run.corpora.imdb.truncated / D.embedding_run.corpora.imdb.shape[0], 0)})` : "")],
    ["Ungleichgewicht", "große Klassen dominieren ARI und Accuracy; deshalb AMI und Kontingenz"], ["Interne Maße", "Silhouette bevorzugt kompakte Cluster; DBCV (Moulavi et al. 2014) als Ausblick"]]
     .forEach(([h, b], i) => card(s, 0.5 + (i % 2) * 4.6, 1.1 + Math.floor(i / 2) * 1.85, 4.4, 1.65, h, b, { bodySize: 13 }));
 }
@@ -487,14 +497,53 @@ section("Anhang");
   const s = content("A1 · Klassifikationsbericht",
     "SUHEDA, nur bei Rückfragen oder wenn in der Diskussion Zeit bleibt. Jeder Cluster wird seiner häufigsten Klasse zugeordnet, Rauschen zählt als Fehler. Dänisch hat Recall 0, weil es im deutschen Cluster aufgeht.");
   const rows = [[HDR("Sprache"), HDR("Precision"), HDR("Recall"), HDR("F1"), HDR("Support")]];
-  rep.rows.forEach((r) => rows.push([r.class, fmt(r.precision, 3), fmt(r.recall, 3), fmt(r.f1, 3), String(r.support)]));
-  s.addTable(rows, { x: 1.5, y: 1.2, w: 7, colW: [2, 1.25, 1.25, 1.25, 1.25], ...TBL, rowH: 0.42 });
-  s.addText(`Briefe, DBSCAN (Knick-ε) auf TF-IDF + SVD 50, Goldlabel Sprache. Accuracy über alle 10.000 Texte: ${fmt(rep.accuracy, 3)}. Alle Berichte und Konfusionsmatrizen: results/reports/.`,
-    { isTextBox: true, x: 0.5, y: 1.35 + 0.42 * rows.length + 0.2, w: 9, h: 0.9, fontSize: 13, color: INK, margin: 0 });
+  rep.rows.forEach((r) => rows.push([r.class, fmt(r.precision, 3), fmt(r.recall, 3), fmt(r.f1, 3), fmtInt(r.support)]));
+  const AVG = { fill: { color: PALE }, bold: true };
+  (rep.averages || []).forEach((r) => rows.push([{ text: r.class, options: AVG }, ...[r.precision, r.recall, r.f1].map((v) => ({ text: fmt(v, 3), options: AVG })), { text: fmtInt(r.support), options: AVG }]));
+  s.addTable(rows, { x: 1.5, y: 1.1, w: 7, colW: [2, 1.25, 1.25, 1.25, 1.25], ...TBL, rowH: 0.38 });
+  s.addText(`Briefe, DBSCAN (Knick-ε) auf TF-IDF + SVD 50, Goldlabel Sprache. Accuracy über alle 10.000 Texte: ${fmt(rep.accuracy, 3)}. „micro avg“ statt „accuracy“, weil RAUSCHEN keine Goldklasse ist: Rauschpunkte senken den Recall, aber nicht die Precision. Alle Berichte und Konfusionsmatrizen: results/reports/.`,
+    { isTextBox: true, x: 0.5, y: 1.2 + 0.38 * rows.length + 0.15, w: 9, h: 1.0, fontSize: 12, color: INK, margin: 0 });
   source(s, "Eigene Berechnung; Format nach Langer (2025), Folien „Evaluierung“.");
 }
 {
-  const s = content("A2 · Parameter und Laufzeit",
+  // eine Konfusionsmatrix je Korpus (Mehrheitszuordnung), dazu Accuracy und Makro-F1
+  const s = content("A2 · Konfusionsmatrizen je Korpus",
+    "Nur bei Rückfragen. DBSCAN mit der bevorzugten labelfreien Regel auf TF-IDF + SVD 50, Hauptlabel. Jeder Cluster bekommt seine häufigste Klasse, RAUSCHEN zählt als Fehler.");
+  const short = { "Franz Kafka": "Kafka", "Friedrich Schiller": "Schiller", "Henrik Ibsen": "Ibsen", "James Joyce": "Joyce", "Johann Wolfgang von Goethe": "Goethe", "Virginia Woolf": "Woolf", "Wilhelm Busch": "Busch",
+    negative: "negativ", positive: "positiv", RAUSCHEN: "Rauschen" };
+  const nm = (x) => short[x] || x;
+  const LNAME = { author: "Autor", category: "Kategorie", sentiment: "Sentiment" };
+  function confTable(c, x, y, w, firstW, fontSize) {
+    const cf = D.confusion[c]; if (!cf) return;
+    const rep = D.reports[cf.stem];
+    // Spalten: vorhergesagte Klassen, Rauschen zuletzt; bei vielen Goldklassen nur die vorhergesagten als eigene Zeile
+    const cols = cf.columns.filter((k) => k !== "RAUSCHEN").concat(cf.columns.includes("RAUSCHEN") ? ["RAUSCHEN"] : []);
+    const ci = cols.map((k) => cf.columns.indexOf(k));
+    let idx = cf.index.map((_, i) => i), rest = null;
+    if (cf.index.length > 10) {
+      idx = idx.filter((i) => cols.includes(cf.index[i]));
+      const others = cf.index.map((_, i) => i).filter((i) => !idx.includes(i));
+      rest = { name: `übrige ${others.length} Klassen`, values: ci.map((j) => others.reduce((a, i) => a + cf.values[i][j], 0)) };
+    }
+    const diag = (g, k) => g === k;
+    const cell = (v, hit) => ({ text: fmtInt(v), options: hit && v > 0 ? { fill: { color: "B9D9C3" }, bold: true } : {} });
+    const rows = [[HDR("Gold \\ vorh."), ...cols.map((k) => HDR(nm(k)))]];
+    idx.forEach((i) => rows.push([{ text: nm(cf.index[i]), options: { bold: true, align: "left" } }, ...ci.map((j, n) => cell(cf.values[i][j], diag(cf.index[i], cols[n])))]));
+    if (rest) rows.push([{ text: rest.name, options: { italic: true, align: "left" } }, ...rest.values.map((v) => cell(v, false))]);
+    s.addText([B(`${CNAME[c]} · ${LNAME[cf.label]}`), N(`  Accuracy ${fmt(rep.accuracy, 3)} · Makro-F1 ${fmt(rep.macro_f1, 3)}${cf.rule === "nogiant" ? "" : " · Knick-ε"}`)],
+      { isTextBox: true, x, y, w, h: 0.3, fontSize: 11, color: INK, margin: 0 });
+    const cw = (w - firstW) / cols.length;
+    s.addTable(rows, { x, y: y + 0.32, w, colW: [firstW, ...cols.map(() => cw)], ...TBL, fontSize, rowH: 0.22, margin: 0.02 });
+  }
+  confTable("letters", 0.4, 0.95, 4.9, 1.45, 9);
+  confTable("imdb", 5.55, 0.95, 4.05, 1.25, 9);
+  confTable("news", 0.4, 3.45, 9.2, 1.85, 8);
+  s.addText("Grün = Diagonale (richtig zugeordnet). Makro-F1 = ungewichtetes Mittel über alle Goldklassen; Klassen ohne eigenen Cluster haben F1 0.",
+    { isTextBox: true, x: 5.55, y: 2.15, w: 4.05, h: 0.9, fontSize: 10, color: MUTED, margin: 0, valign: "top" });
+  source(s, "Eigene Berechnung (results/reports/); DBSCAN auf TF-IDF + SVD 50, Regel ≤ 50 %, MinPts = 10; Mehrheitszuordnung, Format nach Langer (2025).");
+}
+{
+  const s = content("A3 · Parameter und Laufzeit",
     "Nur bei Rückfragen zu Parametern oder Laufzeit zeigen (Selvi).");
   const env = D.environment || {};
   const sumT = (c, rep, m) => D.runtime.filter((r) => r.corpus === c && r.representation === rep && r.method === m).reduce((a, r) => a + r.runtime_s, 0);

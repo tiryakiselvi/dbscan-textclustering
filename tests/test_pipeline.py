@@ -77,6 +77,15 @@ def test_silhouette_excludes_noise():
     assert res["silhouette_clustered"] > res["silhouette_all"]
 
 
+def test_gold_silhouette_uses_string_labels_over_all_points():
+    X = np.array([[1, 0], [1, 0.01], [0, 1], [0.01, 1]], dtype=float)
+    D = cluster.distance_matrix(X)
+    y = np.array(["en", "en", "de", "de"])
+    assert evaluate.gold_silhouette(D, y) == pytest.approx(evaluate.internal(D, np.array([0, 0, 1, 1]))["silhouette_all"])
+    assert evaluate.gold_silhouette(D, y) > 0.9
+    assert np.isnan(evaluate.gold_silhouette(D, np.array(["a"] * 4)))  # nur eine Klasse
+
+
 def test_single_cluster_gives_nan_silhouette():
     D = cluster.distance_matrix(np.random.default_rng(0).random((20, 3)))
     res = evaluate.internal(D, np.zeros(20, dtype=int))

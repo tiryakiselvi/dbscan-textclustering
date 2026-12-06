@@ -52,7 +52,7 @@ scripts/
     make_tables.py         Ergebnistabellen → results/TABELLEN.md
     compare_results.py     eigenen Lauf mit den Referenzergebnissen vergleichen
 notebooks/embeddings_colab.ipynb   Alternative: Embeddings in Google Colab
-tests/                     14 Tests mit synthetischen Daten (pytest)
+tests/                     15 Tests mit synthetischen Daten (pytest)
 results/                   Referenzergebnisse (siehe unten)
 figures/                   alle Abbildungen
 slides/                    Präsentation (PowerPoint) und Quellcode der Folien
@@ -82,11 +82,12 @@ Die Kursdaten gehören nach `data/` (siehe [`docs/REPRODUKTION.md`](docs/REPRODU
 | Pfad | Inhalt |
 | --- | --- |
 | `summary.csv` | eine Zeile pro Lauf und Goldlabel: Parameter, Clusterzahl, Rauschen, Silhouette, ARI, AMI, Homogeneity, Completeness, V-Measure, Laufzeit |
-| `TABELLEN.md` | Haupttabellen, Spearman-Korrelationen, Stabilität, Laufzeiten |
+| `TABELLEN.md` | Haupttabellen, Spearman-Korrelationen, Silhouette der Goldklassen, Stabilität, Laufzeiten |
+| `gold_silhouette.csv`, `gold_silhouette/` | Silhouette der Goldklassen (Goldlabels als Clustering) pro Korpus, Repräsentation und Label |
 | `runs/` | Einzelergebnisse pro Korpus und Repräsentation |
 | `sweeps/` | DBSCAN über 30 ε-Werte |
 | `contingency/` | Kontingenztabellen Cluster × Klasse |
-| `reports/` | Klassifikationsbericht und Konfusionsmatrix nach Mehrheitszuordnung |
+| `reports/` | Klassifikationsbericht (mit micro, macro und weighted average) und Konfusionsmatrix nach Mehrheitszuordnung |
 | `stability/` | DBSCAN auf fünf Teilstichproben |
 | `terms/` | häufigste TF-IDF-Terme pro Cluster |
 | `samples/`, `validation/` | Stichproben-Indizes und Datenprüfung |

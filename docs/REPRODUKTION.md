@@ -8,7 +8,7 @@ Diese Anleitung führt Schritt für Schritt vom leeren Rechner bis zu denselben 
 | --- | --- | --- |
 | Python | 3.13 (Referenz: 3.13.18) | alle Experimente |
 | Pakete aus `requirements.txt` | exakt angegeben (scikit-learn 1.9.1, NumPy 2.5.3, …) | Clustering, Metriken, Abbildungen |
-| Pakete aus `requirements-embeddings.txt` | Python 3.11.9, torch 2.15.0 (CPU), transformers 5.25.0, sentence-transformers 6.3.0 (Protokoll: `results/environment/embeddings.json`) | nur für die Sentence-Embeddings |
+| Pakete aus `requirements-embeddings.txt` | exakt angegeben: Python 3.11.9, torch 2.15.0 (CPU), transformers 5.25.0, sentence-transformers 6.3.0 (Protokoll: `results/environment/embeddings.json`) | nur für die Sentence-Embeddings |
 | Git oder GitHub Desktop | beliebig | Repository holen |
 | Node.js (optional) | 18 oder neuer | nur, um die Folien neu zu erzeugen |
 
@@ -35,7 +35,7 @@ pip install -e .
 pytest
 ```
 
-`pytest` muss `14 passed` melden.
+`pytest` muss `15 passed` melden.
 
 ## 3. Daten bereitstellen
 
@@ -82,13 +82,23 @@ python run_experiments.py --output mein_lauf
 
 `--output mein_lauf` schreibt alles in einen eigenen Ordner, damit die Referenzergebnisse in `results\` erhalten bleiben. Die Laufzeiten der Referenzrechnung (Linux, 2 CPU-Kerne, 8 GB RAM) stehen im letzten Abschnitt von `results\TABELLEN.md`, das Protokoll jedes Laufs in `logs\`. Am längsten dauert OPTICS auf dem vollen TF-IDF-Raum der IMDB-Rezensionen (etwa 15 Minuten). Für 10.000 Texte braucht die Distanzmatrix rund 800 MB Arbeitsspeicher.
 
+## 6a. Nur die Silhouette der Goldklassen
+
+Die Silhouette der Goldklassen (die Goldlabels als Clustering, `silhouette_score(D, y, metric="precomputed")`) ist der Maßstab für die Silhouette der gefundenen Cluster. Ein voller Lauf berechnet sie mit. Für die vorhandenen Ergebnisse reicht die Evaluation allein, ohne Clustering:
+
+```bat
+python run_experiments.py --gold-silhouette-only
+```
+
+Das lädt dieselbe Stichprobe (Seed 42), baut die vier Räume (die Embeddings müssen in `cache\` liegen), berechnet die Distanzmatrizen und schreibt `results\gold_silhouette\` und `results\gold_silhouette.csv`. `summary.csv` und alle Clusterergebnisse bleiben unverändert. Dauer: wenige Minuten pro Korpus. Danach Schritt 8 ausführen, damit Tabellen und Folien den Wert zeigen.
+
 ## 7. Mit den Referenzergebnissen vergleichen
 
 ```bat
 python scripts\compare_results.py results\summary.csv mein_lauf\results\summary.csv
 ```
 
-Das Skript ordnet jede Zeile (Korpus, Repräsentation, Verfahren, Parameter, Goldlabel) einander zu und meldet für jede Metrik die größte Abweichung. Bei denselben Paketversionen stimmen alle Werte exakt überein: Ein zweiter, vollständiger Lauf in einem leeren Ordner ergab für alle 218 Zeilen und alle Ergebnisdateien dieselben Zahlen, nur die Laufzeiten weichen ab. Andere Versionen von NumPy, BLAS oder PyTorch können kleine Abweichungen in der dritten Nachkommastelle verursachen. Die Embeddings können sich zwischen CPU und GPU minimal unterscheiden.
+Das Skript ordnet jede Zeile (Korpus, Repräsentation, Verfahren, Parameter, Goldlabel) einander zu und meldet für jede Metrik die größte Abweichung. Ein Wert, der nur auf einer Seite NaN ist, zählt ebenfalls als Abweichung. Der Rückgabewert ist 0, wenn alles innerhalb der Toleranz liegt, sonst 1; so lässt sich der Vergleich auch in Skripten verwenden. Bei denselben Paketversionen stimmen alle Werte exakt überein: Ein zweiter, vollständiger Lauf in einem leeren Ordner ergab für alle 218 Zeilen und alle Ergebnisdateien dieselben Zahlen, nur die Laufzeiten weichen ab. Andere Versionen von NumPy, BLAS oder PyTorch können kleine Abweichungen in der dritten Nachkommastelle verursachen. Die Embeddings können sich zwischen CPU und GPU minimal unterscheiden.
 
 ## 8. Abbildungen und Folien
 
@@ -101,4 +111,4 @@ npm install
 node build_deck.js
 ```
 
-`make_tables.py` schreibt `results\TABELLEN.md`. `prepare_slide_data.py` liest alle Ergebnisse aus `results\` und schreibt sie nach `slides\source\slide_data.json`; für die Abbildung zur Distanzkonzentration braucht es außerdem `data\` und `cache\`. `build_deck.js` erzeugt daraus `slides\DBSCAN_auf_Texten.pptx`. Alle eigenen Ergebnisse auf den Folien kommen aus diesen Dateien; fest eingetragen sind nur die Korpusbeschreibung (Folie 5) und die Zahlen der Vorjahresgruppe (Folie 3).
+`make_tables.py` schreibt `results\TABELLEN.md`. `prepare_slide_data.py` liest alle Ergebnisse aus `results\` und schreibt sie nach `slides\source\slide_data.json`; für die Abbildungen zur Distanzkonzentration, zum k-Distanz-Graphen und zu OPTICS braucht es außerdem `data\` und `cache\`. Fehlt `data\`, übernimmt das Skript diese drei Abbildungen aus der vorhandenen `slide_data.json` und meldet das. `build_deck.js` erzeugt daraus `slides\DBSCAN_auf_Texten.pptx`. Alle eigenen Ergebnisse auf den Folien kommen aus diesen Dateien; fest eingetragen sind nur die Korpusbeschreibung (Folie 5), die Zahlen der Vorjahresgruppe (Folie 3) und die Parametereinstellungen aus `config.yaml` als Text (Folien 9, 14 und A3). Auch der Anteil abgeschnittener IMDB-Rezensionen auf der Grenzen-Folie wird aus `results\environment\embeddings.json` berechnet.

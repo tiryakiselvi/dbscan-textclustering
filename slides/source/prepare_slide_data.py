@@ -2,7 +2,8 @@
 
 Die meisten Werte kommen aus results/. Einige Abbildungen (k-Distanz-Kurve,
 Distanzhistogramme, Reachability-Plot) werden aus der Briefstichprobe neu berechnet;
-dafür werden die Kursdaten in data/ gebraucht.
+dafür werden die Kursdaten in data/ gebraucht. Fehlen sie, werden diese Werte aus der
+bisherigen slide_data.json übernommen (mit Hinweis).
 
     python slides/source/prepare_slide_data.py
 """
@@ -126,20 +127,42 @@ out["terms"] = terms
 
 
 def parse_report(path):
-    """Liest einen Klassifikationsbericht, den evaluate.classification_view geschrieben hat."""
+    """Liest einen Klassifikationsbericht, den evaluate.classification_view geschrieben hat.
+
+    Klassenzeilen landen in "rows", die Mittelwertzeilen (micro, macro, weighted avg) in "averages".
+    """
     lines = path.read_text(encoding="utf-8").splitlines()
     acc = float(lines[1].rsplit(":", 1)[1])
-    rows_ = []
+    rows_, avgs = [], []
     for line in lines[3:]:
         parts = line.split()
-        if len(parts) >= 5 and not line.strip().startswith(("micro", "macro", "weighted", "precision")):
-            name = " ".join(parts[:-4])
-            p_, r_, f_, n_ = parts[-4:]
-            rows_.append({"class": name, "precision": float(p_), "recall": float(r_), "f1": float(f_), "support": int(n_)})
-    return {"accuracy": acc, "header": lines[0], "rows": rows_}
+        if len(parts) < 5 or line.strip().startswith("precision"):
+            continue
+        name = " ".join(parts[:-4])
+        p_, r_, f_, n_ = parts[-4:]
+        entry = {"class": name, "precision": float(p_), "recall": float(r_), "f1": float(f_), "support": int(n_)}
+        (avgs if name.endswith(" avg") else rows_).append(entry)
+    macro = next((a for a in avgs if a["class"] == "macro avg"), None)
+    return {"accuracy": acc, "macro_f1": macro["f1"] if macro else None, "header": lines[0], "rows": rows_, "averages": avgs}
 
 
-out["reports"] = {p.stem: parse_report(p) for p in sorted((R / "reports").glob("letters_*_dbscan-*.txt"))}
+out["reports"] = {p.stem: parse_report(p) for p in sorted((R / "reports").glob("*_dbscan-*.txt"))}
+
+# Konfusionsmatrizen für den Anhang: je Korpus DBSCAN mit der bevorzugten Regel auf TF-IDF + SVD 50, Hauptlabel
+conf = {}
+for corpus, lab in LABEL.items():
+    for rule in ("nogiant", "knee"):
+        stem = f"{corpus}_tfidf_svd50_dbscan-{rule}_{lab}"
+        p = R / "reports" / f"{stem}_confusion.csv"
+        if p.exists():
+            t = pd.read_csv(p, index_col=0)
+            conf[corpus] = {"stem": stem, "rule": rule, "label": lab, "index": [str(i) for i in t.index],
+                            "columns": list(t.columns), "values": t.values.tolist()}
+            break
+out["confusion"] = conf
+
+gold_path = R / "gold_silhouette.csv"
+out["gold_silhouette"] = pd.read_csv(gold_path).to_dict(orient="records") if gold_path.exists() else None
 
 # ein Label pro Korpus (die Laufzeit ist für jedes Label gleich); OPTICS wird für alle ξ-Werte einmal angepasst
 main = S[S.label == S.corpus.map(LABEL)]
@@ -154,7 +177,15 @@ out["environment"] = json.loads(env_files[-1].read_text(encoding="utf-8"))["envi
 emb_env = R / "environment" / "embeddings.json"
 out["embedding_run"] = json.loads(emb_env.read_text(encoding="utf-8")) if emb_env.exists() else None
 
+target = Path(__file__).with_name("slide_data.json")
+
 # Abbildungen, die aus der Briefstichprobe neu berechnet werden
+if not (ROOT / cfg["data_dir"]).exists():
+    out["illustrations"] = json.loads(target.read_text(encoding="utf-8"))["illustrations"]
+    print(f"Hinweis: {cfg['data_dir']}/ fehlt; Distanzhistogramme, k-Distanz und Reachability aus der bisherigen slide_data.json übernommen.")
+    target.write_text(json.dumps(clean(out), indent=1, ensure_ascii=False), encoding="utf-8")
+    print("geschrieben:", target)
+    sys.exit(0)
 corpus, _ = load_corpus(ROOT / cfg["data_dir"], "letters", cfg["sample_size"], cfg["seed"])
 X, _ = tfidf(corpus.texts, **cfg["tfidf"])
 spaces = {"tfidf": X, "tfidf_svd50": reduce(X, cfg["reduction_dims"], cfg["seed"])}
@@ -191,6 +222,5 @@ for name, M in spaces.items():
     del D
 out["illustrations"] = ill
 
-target = Path(__file__).with_name("slide_data.json")
 target.write_text(json.dumps(clean(out), indent=1, ensure_ascii=False), encoding="utf-8")
 print("geschrieben:", target)

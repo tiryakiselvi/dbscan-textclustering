@@ -1,5 +1,7 @@
 # Nur für die Berechnung der Sentence-Embeddings nötig (scripts/compute_embeddings.py).
-# Die tatsächlich verwendeten Versionen stehen in cache/embedding_log.json und
-# results/environment/embeddings.json.
-torch>=2.2
-sentence-transformers>=3.0
+# Exakte Versionen der Referenzrechnung (Python 3.11.9, CPU; Protokoll:
+# results/environment/embeddings.json). Ein eigener Lauf schreibt seine Versionen
+# nach cache/embedding_log.json.
+torch==2.15.0
+sentence-transformers==6.3.0
+transformers==5.25.0

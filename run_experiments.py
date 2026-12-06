@@ -3,6 +3,7 @@
     python run_experiments.py                                   # alles aus config.yaml
     python run_experiments.py --corpora letters_small --sample-size 0 --output smoke_test   # Schnelltest
     python run_experiments.py --representations emb emb_pca50   # nur die Embedding-Räume
+    python run_experiments.py --gold-silhouette-only            # nur die Silhouette der Goldklassen, ohne Clustering
 
 Jedes Paar aus Korpus und Repräsentation schreibt eine eigene Ergebnisdatei nach
 results/runs/. Am Ende werden alle dort gefundenen Dateien zu results/summary.csv
@@ -86,6 +87,17 @@ def evaluate_result(res, D, corpus, cfg) -> list[dict]:
     return rows
 
 
+def gold_silhouette(name: str, rep_name: str, D: np.ndarray, corpus, cfg: dict, out: Path) -> pd.DataFrame:
+    """Silhouette der Goldklassen (Goldlabels als Clustering) für jedes Label; schreibt results/gold_silhouette/."""
+    frame = pd.DataFrame([{"corpus": name, "representation": rep_name, "label": label_key,
+                           "n_classes": int(len(np.unique(y))),
+                           "silhouette_gold": evaluate.gold_silhouette(D, y, cfg["silhouette_sample_size"], cfg["seed"])}
+                          for label_key, y in corpus.labels.items()])
+    (out / "gold_silhouette").mkdir(exist_ok=True)
+    frame.to_csv(out / "gold_silhouette" / f"{name}_{rep_name}.csv", index=False)
+    return frame
+
+
 def top_terms(X_tfidf, vectorizer, labels: np.ndarray, n: int = 8) -> dict:
     terms = np.asarray(vectorizer.get_feature_names_out())
     out = {}
@@ -139,6 +151,8 @@ def run_pair(name: str, rep_name: str, X, corpus, tfidf_parts, cfg: dict, out: P
                 rows.append({"corpus": name, "representation": rep_name, **row})
 
     step("Distanzmatrix")
+    gold_silhouette(name, rep_name, D, corpus, cfg, out)
+    step("Silhouette der Goldklassen")
 
     # 1) DBSCAN mit ε am Knick des k-Distanz-Graphen (ohne Labels)
     knee = {}
@@ -244,9 +258,17 @@ def run_pair(name: str, rep_name: str, X, corpus, tfidf_parts, cfg: dict, out: P
     return pd.DataFrame(rows)
 
 
-def run_corpus(name: str, cfg: dict, out: Path, fig_dir: Path, wanted: list[str] | None) -> None:
+def run_corpus(name: str, cfg: dict, out: Path, fig_dir: Path, wanted: list[str] | None, gold_only: bool = False) -> None:
     corpus, report = load_corpus(cfg["data_dir"], name, cfg["sample_size"], cfg["seed"])
     log.info("%s: %d Texte (Seed %d)", name, len(corpus.texts), cfg["seed"])
+    if gold_only:
+        # nur Evaluation: dieselbe Stichprobe und dieselben Räume, aber kein Clustering
+        reps, _ = representations(corpus, cfg, wanted)
+        for rep_name, rep in reps.items():
+            frame = gold_silhouette(name, rep_name, cluster.distance_matrix(rep["X"]), corpus, cfg, out)
+            log.info("%s/%s: Silhouette der Goldklassen %s", name, rep_name,
+                     ", ".join(f"{r.label} {r.silhouette_gold:.3f}" for r in frame.itertuples()))
+        return
     (out / "samples").mkdir(parents=True, exist_ok=True)
     np.save(out / "samples" / f"{name}_seed{cfg['seed']}_n{len(corpus.indices)}.npy", corpus.indices)
     (out / "validation").mkdir(exist_ok=True)
@@ -259,6 +281,13 @@ def run_corpus(name: str, cfg: dict, out: Path, fig_dir: Path, wanted: list[str]
         frame = run_pair(name, rep_name, rep["X"], corpus, tfidf_parts, cfg, out, fig_dir)
         frame.to_csv(out / "runs" / f"{name}__{rep_name}.csv", index=False)
         log.info("%s/%s fertig nach %.0f s", name, rep_name, time.perf_counter() - t0)
+
+
+def merge_gold(out: Path) -> None:
+    files = sorted((out / "gold_silhouette").glob("*.csv"))
+    if files:
+        pd.concat([pd.read_csv(p) for p in files], ignore_index=True).to_csv(out / "gold_silhouette.csv", index=False)
+        log.info("%s enthält jetzt %d Zeilen", out / "gold_silhouette.csv", sum(len(pd.read_csv(p)) for p in files))
 
 
 def merge_runs(out: Path) -> pd.DataFrame:
@@ -275,6 +304,8 @@ def main() -> None:
     parser.add_argument("--representations", nargs="+", help="z. B. tfidf tfidf_svd50 emb emb_pca50")
     parser.add_argument("--sample-size", type=int, help="0 = alle Texte verwenden")
     parser.add_argument("--output", help="results/ und figures/ stattdessen unterhalb dieses Ordners schreiben")
+    parser.add_argument("--gold-silhouette-only", action="store_true",
+                        help="nur die Silhouette der Goldklassen berechnen (kein Clustering, summary.csv bleibt unverändert)")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
@@ -291,10 +322,17 @@ def main() -> None:
     env = environment()
     for name in cfg["corpora"]:
         t0 = time.perf_counter()
-        run_corpus(name, cfg, out, fig_dir, args.representations)
+        run_corpus(name, cfg, out, fig_dir, args.representations, args.gold_silhouette_only)
         log.info("%s fertig nach %.0f s", name, time.perf_counter() - t0)
 
     env["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    merge_gold(out)
+    if args.gold_silhouette_only:
+        (out / "environment").mkdir(exist_ok=True)
+        (out / "environment" / "gold_silhouette.json").write_text(
+            json.dumps({"config": cfg, "environment": env, "arguments": vars(args)}, indent=2, ensure_ascii=False),
+            encoding="utf-8")
+        return
     tag = "_".join(cfg["corpora"]) + ("__" + "_".join(args.representations) if args.representations else "")
     (out / "environment").mkdir(exist_ok=True)
     (out / "environment" / f"run_{tag}.json").write_text(

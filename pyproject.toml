@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-embeddings = ["sentence-transformers>=2.6", "torch"]
+embeddings = ["torch==2.15.0", "sentence-transformers==6.3.0", "transformers==5.25.0"]  # wie requirements-embeddings.txt
 dev = ["pytest>=7"]
 
 [tool.setuptools.packages.find]

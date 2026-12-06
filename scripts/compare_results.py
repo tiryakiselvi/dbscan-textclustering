@@ -5,7 +5,8 @@
 
 Zeilen werden über Korpus, Repräsentation, Verfahren, Label und alle Parameterspalten
 zugeordnet. Für jede Metrik wird die größte absolute Abweichung ausgegeben; Zeilen,
-die stärker als die Toleranz abweichen, werden aufgelistet.
+die stärker als die Toleranz abweichen oder nur auf einer Seite NaN sind, werden aufgelistet.
+Rückgabewert 0 = alles innerhalb der Toleranz, 1 = Abweichungen oder keine passenden Zeilen.
 """
 
 import argparse
@@ -39,21 +40,31 @@ def main() -> int:
         print("Keine passenden Zeilen. Wurden dieselben Korpora und Repräsentationen gerechnet?")
         return 1
 
-    worst = 0.0
+    failed = False
     for m in METRICS:
         if f"{m}_ref" not in merged:
             continue
-        diff = (merged[f"{m}_ref"] - merged[f"{m}_mine"]).abs()
-        worst = max(worst, float(diff.max(skipna=True) or 0))
-        print(f"{m:22s} max. Abweichung {diff.max(skipna=True):.4f}")
-        bad = merged[diff > args.tolerance]
+        a, b = merged[f"{m}_ref"], merged[f"{m}_mine"]
+        diff = (a - b).abs()
+        nan_mismatch = a.isna() != b.isna()  # NaN auf nur einer Seite ist eine Abweichung, kein Gleichstand
+        bad = merged[(diff > args.tolerance) | nan_mismatch]
+        largest = diff.max(skipna=True)
+        print(f"{m:22s} max. Abweichung {0.0 if pd.isna(largest) else largest:.4f}"
+              + (f", {int(nan_mismatch.sum())}× NaN gegen Zahl" if nan_mismatch.any() else ""))
         for _, row in bad.head(10).iterrows():
             print(f"    {row['corpus']}/{row['representation']}/{row['method']}/{row['label']}: "
                   f"{row[f'{m}_ref']:.4f} gegen {row[f'{m}_mine']:.4f}")
-    print("OK: Alle Metriken stimmen innerhalb der Toleranz überein." if worst <= args.tolerance
-          else f"Einige Werte weichen um mehr als {args.tolerance} ab, siehe Liste oben.")
+        if len(bad) > 10:
+            print(f"    … und {len(bad) - 10} weitere")
+        failed |= not bad.empty
+    if len(merged) < max(len(ref), len(mine)):
+        print(f"Hinweis: {max(len(ref), len(mine)) - len(merged)} Zeilen ohne Gegenstück "
+              "(z. B. nur ein Teil der Korpora oder Repräsentationen gerechnet); sie werden nicht verglichen.")
+    if failed:
+        print(f"ABWEICHUNG: Einige Werte weichen um mehr als {args.tolerance} ab oder sind nur auf einer Seite NaN, siehe oben.")
+        return 1
+    print("OK: Alle Metriken stimmen innerhalb der Toleranz überein.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

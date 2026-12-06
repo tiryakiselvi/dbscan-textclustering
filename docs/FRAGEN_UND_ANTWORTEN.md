@@ -20,7 +20,7 @@ Fast. Kernpunkte und Rauschen sind immer gleich. Nur ein Randpunkt, der zu zwei 
 Mit einem räumlichen Index in wenigen Dimensionen meist deutlich besser als quadratisch; die oft genannte Schranke n log n gilt aber nur unter günstigen Bedingungen (Schubert et al. 2017). Im schlechtesten Fall und bei hochdimensionalen Textvektoren, wo der Index kaum hilft, ist es quadratisch. Deshalb 10.000 Texte pro Korpus und eine vorab berechnete Distanzmatrix.
 
 **6. Wie wählt man ε und MinPts?** (T)
-MinPts: Faustregel mindestens Dimension plus eins; Ester et al. schlagen für 2D-Daten 4 vor; wir testen 5, 10 und 20. ε: über den k-Distanz-Graphen, am Knick. Weil der Knick bei Texten oft genau dort liegt, wo alles zu einem Cluster verschmilzt, haben wir eine zweite Regel: das größte ε, bei dem kein Cluster mehr als die Hälfte der Texte enthält. Beide Regeln benutzen keine Labels.
+MinPts: Ester et al. schlagen für 2D-Daten 4 vor; wir testen 5, 10 und 20 und berichten 10 als Hauptergebnis. Die bekannte Faustregel „MinPts mindestens Dimension plus eins“ stammt aus niedrigdimensionalen Daten. Bei uns ergäbe sie 51 (nach SVD/PCA) oder 769 (e5), im vollen TF-IDF-Raum sogar über 20.000 Nachbarn. Das ist bei 10.000 Texten nicht sinnvoll: Kleine Klassen wie Goethe (gut 400 Segmente in der Stichprobe) könnten dann kaum noch dichte Kerne bilden. Deshalb folgen wir der Regel bewusst nicht. ε: über den k-Distanz-Graphen, am Knick. Weil der Knick bei Texten oft genau dort liegt, wo alles zu einem Cluster verschmilzt, haben wir eine zweite Regel: das größte ε, bei dem kein Cluster mehr als die Hälfte der Texte enthält. Beide Regeln benutzen keine Labels.
 
 **7. Ist die 50-%-Regel nicht willkürlich?** (T)
 Sie ist eine Setzung, das sagen wir auch so. Sie verhindert nur den trivialen Fall „ein Riesencluster“. Den Einfluss von ε zeigen wir vollständig im ε-Sweep über 30 Werte.
@@ -66,7 +66,7 @@ Jedes Maß zweimal: über alle Texte, mit Rauschen als eigener Gruppe, und nur �
 Purity steigt automatisch mit der Zahl der Cluster. Wenn jedes Dokument ein eigener Cluster ist, ist sie 1. AMI korrigiert das.
 
 **20. Wo ist der Klassifikationsbericht, den die Seminarseite verlangt?** (S)
-Jeder Cluster wird seiner häufigsten Klasse zugeordnet, Rauschen zählt als Fehler. Daraus entstehen Klassifikationsbericht und Konfusionsmatrix für jeden DBSCAN-Lauf, im Ordner `results/reports/` und im Anhang A1 der Folien.
+Jeder Cluster wird seiner häufigsten Klasse zugeordnet, Rauschen zählt als Fehler. Daraus entstehen Klassifikationsbericht und Konfusionsmatrix für jeden DBSCAN-Lauf, im Ordner `results/reports/`. Auf den Folien steht im Anhang A1 ein vollständiger Bericht mit micro, macro und weighted average, in A2 je Korpus eine Konfusionsmatrix mit Accuracy und Makro-F1. Wichtig: Die Seminaranforderung ist für Klassifikationsverfahren formuliert; die Mehrheitszuordnung ist nur eine Übersetzung, die Hauptmaße bleiben AMI und ARI.
 
 **21. Gibt es eine Alternative zur Silhouette für dichtebasierte Cluster?** (S)
 Ja, zum Beispiel DBCV, Density-Based Clustering Validation (Moulavi et al. 2014). Es bewertet Cluster über die Dichte statt über mittlere Distanzen. Das nennen wir als Erweiterung.
@@ -101,7 +101,7 @@ Positive und negative Rezensionen benutzen weitgehend dasselbe Vokabular und unt
 Für K-Means ja, und das sagen wir offen: Nach unserem vorab festgelegten Kriterium, ARI über 0,3, ist der IMDB-Teil von H3 für K-Means mit Embeddings widerlegt. Das Sentiment steckt also in den Embeddings. Es bildet aber keine dichten, getrennten Regionen, sondern eher zwei große, aneinandergrenzende Punktwolken. K-Means schneidet die Wolke einfach in zwei Hälften; DBSCAN braucht eine dünne Zone dazwischen und findet keine. Für die dichtebasierten Verfahren bleibt H3 gestützt.
 
 **31. Wie stabil sind die Ergebnisse?** (S)
-Bei den Briefen mit SVD ergibt DBSCAN auf fünf Teilstichproben mit 80 % der Texte einen ARI von 0,96 zum vollen Lauf. Bei den Nachrichten liegt er bei 0,68 bis 0,73. Stabil heißt aber nicht richtig: Bei IMDB ist DBSCAN mit 0,83 bis 0,88 stabil, die Cluster haben trotzdem nichts mit dem Sentiment zu tun. K-Means streut über fünf Seeds um höchstens 0,02.
+Bei den Briefen mit SVD ergibt DBSCAN auf fünf Teilstichproben mit 80 % der Texte einen ARI von 0,96 zum vollen Lauf. Bei den Nachrichten liegt er bei 0,68 bis 0,73. Stabil heißt aber nicht richtig: Bei IMDB ist DBSCAN mit 0,83 bis 0,88 stabil, die Cluster haben trotzdem nichts mit dem Sentiment zu tun. K-Means streut über fünf Seeds beim Hauptlabel um höchstens 0,01 im AMI; über alle Labels sind es höchstens 0,023 im AMI und 0,05 im ARI, beides bei den Briefen mit SVD gegen die Sprache.
 
 **32. Was bringt HDBSCAN?** (S)
 HDBSCAN braucht kein ε und kann Cluster mit unterschiedlicher Dichte finden. Auf den Briefen mit SVD findet es 10 Cluster bei 32,6 % Rauschen, AMI 0,49. Auf den anderen Korpora markiert es aber ebenfalls fast alles als Rauschen, bei IMDB alles. Das Grundproblem, fehlende Dichtestruktur, löst es nicht.
