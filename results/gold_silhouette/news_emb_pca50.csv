@@ -1,0 +1,2 @@
+corpus,representation,label,n_classes,silhouette_gold
+news,emb_pca50,category,34,0.002497010864317417

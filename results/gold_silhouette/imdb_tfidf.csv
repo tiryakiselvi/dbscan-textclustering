@@ -1,0 +1,2 @@
+corpus,representation,label,n_classes,silhouette_gold
+imdb,tfidf,sentiment,2,0.0015600719005906688

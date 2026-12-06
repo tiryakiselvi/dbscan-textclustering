@@ -71,39 +71,42 @@ Jeder Cluster wird seiner häufigsten Klasse zugeordnet, Rauschen zählt als Feh
 **21. Gibt es eine Alternative zur Silhouette für dichtebasierte Cluster?** (S)
 Ja, zum Beispiel DBCV, Density-Based Clustering Validation (Moulavi et al. 2014). Es bewertet Cluster über die Dichte statt über mittlere Distanzen. Das nennen wir als Erweiterung.
 
+**22. Wie gut sind die echten Klassen nach der Silhouette?** (S)
+Schlecht. Wir haben die Goldlabels selbst als Clustering bewertet, über alle 10.000 Texte. Nach der SVD erreichen die Autoren der Briefe 0,14 und die Sprachen 0,44, die Nachrichten −0,04 und IMDB 0,04. OPTICS kommt mit 0,93 weit über die echten Klassen, weil es 98,7 % der Texte aussortiert. Und umgekehrt: Mit e5 + PCA haben die IMDB-Klassen nur 0,18, trotzdem trennt K-Means sie mit einem ARI von 0,58. Die Silhouette misst Kompaktheit, nicht ob Cluster zu Klassen passen.
+
 ## Ergebnisse
 
-**22. Warum findet DBSCAN im vollen TF-IDF-Raum nur einen Cluster?** (T)
+**23. Warum findet DBSCAN im vollen TF-IDF-Raum nur einen Cluster?** (T)
 Weil fast alle Abstände gleich sind: Mittelwert 0,98, Streuung 0,027. Dann gibt es kein ε, das dichte und dünne Bereiche trennt. Entweder ist ε zu klein, dann ist fast alles Rauschen, oder zu groß, dann verschmilzt alles. Das ist die Distanzkonzentration in hohen Dimensionen (Beyer et al. 1999).
 
-**23. Haben Sie ε mit den Labels optimiert?** (T)
+**24. Haben Sie ε mit den Labels optimiert?** (T)
 Nein. ε kommt aus zwei labelfreien Regeln: dem Knick im k-Distanz-Graphen und dem größten ε, bei dem kein Cluster mehr als 50 % der Texte enthält. Der ε-Sweep mit AMI ist ausdrücklich eine diagnostische Analyse und zeigt nur, was im besten Fall möglich wäre.
 
-**24. Woher kommt die 50-%-Grenze?** (T)
+**25. Woher kommt die 50-%-Grenze?** (T)
 Das ist unsere Setzung. Sie verhindert den Fall, in dem ein Riesencluster alles schluckt. Wir nennen sie deshalb auch bei den Grenzen.
 
-**25. Warum ist der AMI gegen die Sprache höher als gegen den Autor?** (T)
+**26. Warum ist der AMI gegen die Sprache höher als gegen den Autor?** (T)
 Weil DBSCAN auf den Briefen zwei Cluster findet: Deutsch und Dänisch zusammen, Englisch getrennt. Innerhalb des deutschen Clusters liegen Kafka, Schiller, Goethe und Busch. Die Sprache erklärt also mehr von der Clusterstruktur (AMI 0,75) als der Autor (0,56).
 
-**26. Warum werden Deutsch und Dänisch nicht getrennt?** (T)
+**27. Warum werden Deutsch und Dänisch nicht getrennt?** (T)
 Der dänische Anteil ist in der Stichprobe kleiner, und ohne Stoppwortliste werden die Vektoren von Funktionswörtern geprägt. Zwischen den beiden germanischen Sprachen gibt es offenbar keine ausreichend dünne Zone. Im Klassifikationsbericht hat Dänisch deshalb F1 0.
 
-**27. Warum sind die Embeddings bei DBSCAN nicht besser, bei K-Means aber schon?** (S)
+**28. Warum sind die Embeddings bei DBSCAN nicht besser, bei K-Means aber schon?** (S)
 K-Means teilt den Raum vollständig in Zellen auf und braucht keine Dichtelücken. Bei den Nachrichten steigt der AMI mit K-Means von 0,06 auf 0,35. DBSCAN braucht dichte Regionen, die durch dünne Bereiche getrennt sind; die gibt es zwischen den Themen nicht, deshalb steigt der AMI nur von 0,02 auf 0,05.
 
-**28. Ist Ihr Vergleich mit K-Means fair?** (S)
+**29. Ist Ihr Vergleich mit K-Means fair?** (S)
 Nein, und das sagen wir auch. K-Means bekommt die richtige Klassenzahl. Es ist eine Obergrenze dafür, was eine Repräsentation mit bekanntem k leisten kann, kein gleichwertiger Gegner.
 
-**29. Warum findet DBSCAN bei IMDB kein Sentiment?** (T)
+**30. Warum findet DBSCAN bei IMDB kein Sentiment?** (T)
 Positive und negative Rezensionen benutzen weitgehend dasselbe Vokabular und unterscheiden sich in wenigen Wertungswörtern und in Negation. Global ähnliche Texte sind oft Rezensionen desselben Typs, zum Beispiel Nacherzählungen, egal ob positiv oder negativ. Das zeigen auch die Terme der Cluster. DBSCAN erreicht deshalb in keiner Repräsentation einen ARI über 0,06.
 
-**30. Aber K-Means erreicht auf den Embeddings bei IMDB einen ARI von 0,58. Ist H3 damit widerlegt?** (S)
+**31. Aber K-Means erreicht auf den Embeddings bei IMDB einen ARI von 0,58. Ist H3 damit widerlegt?** (S)
 Für K-Means ja, und das sagen wir offen: Nach unserem vorab festgelegten Kriterium, ARI über 0,3, ist der IMDB-Teil von H3 für K-Means mit Embeddings widerlegt. Das Sentiment steckt also in den Embeddings. Es bildet aber keine dichten, getrennten Regionen, sondern eher zwei große, aneinandergrenzende Punktwolken. K-Means schneidet die Wolke einfach in zwei Hälften; DBSCAN braucht eine dünne Zone dazwischen und findet keine. Für die dichtebasierten Verfahren bleibt H3 gestützt.
 
-**31. Wie stabil sind die Ergebnisse?** (S)
+**32. Wie stabil sind die Ergebnisse?** (S)
 Bei den Briefen mit SVD ergibt DBSCAN auf fünf Teilstichproben mit 80 % der Texte einen ARI von 0,96 zum vollen Lauf. Bei den Nachrichten liegt er bei 0,68 bis 0,73. Stabil heißt aber nicht richtig: Bei IMDB ist DBSCAN mit 0,83 bis 0,88 stabil, die Cluster haben trotzdem nichts mit dem Sentiment zu tun. K-Means streut über fünf Seeds beim Hauptlabel um höchstens 0,01 im AMI; über alle Labels sind es höchstens 0,023 im AMI und 0,05 im ARI, beides bei den Briefen mit SVD gegen die Sprache.
 
-**32. Was bringt HDBSCAN?** (S)
+**33. Was bringt HDBSCAN?** (S)
 HDBSCAN braucht kein ε und kann Cluster mit unterschiedlicher Dichte finden. Auf den Briefen mit SVD findet es 10 Cluster bei 32,6 % Rauschen, AMI 0,49. Auf den anderen Korpora markiert es aber ebenfalls fast alles als Rauschen, bei IMDB alles. Das Grundproblem, fehlende Dichtestruktur, löst es nicht.
 
 ## Organisation

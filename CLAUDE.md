@@ -65,7 +65,7 @@ The speaker notes in the pptx are taken from `docs/MANUSKRIPT.md` when the deck 
 
 ## Status (as of 06.12.2026)
 
-A review against the course requirements produced a to-do list A1–C13. Everything is done **except A1**:
+A review against the course requirements produced a to-do list A1–C13. **All items are done.**
 
 **Done:** classification report with micro/macro/weighted average (appendix A1), confusion matrix plus accuracy and
 macro-F1 per corpus (new appendix A2; Parameter/Laufzeit is now A3), talk shortened to 35 min
@@ -74,28 +74,17 @@ K-Means spread made consistent (main label ≤ 0.01 AMI; all labels ≤ 0.023 AM
 MinPts rule explained, IMDB share computed on the Grenzen slide, citations added, embedding versions pinned,
 `compare_results.py` exit code and NaN check, `.DS_Store` ignored.
 
-### Next step: A1 – Silhouette of the gold classes (needs the Windows laptop)
-
-The code is ready (`evaluate.gold_silhouette`, `run_experiments.py --gold-silhouette-only`); only the numbers are missing.
-
-1. Run `python run_experiments.py --gold-silhouette-only`. This writes `results/gold_silhouette.csv`
-   (corpus × representation × label) and leaves `summary.csv` unchanged.
-2. Run the pipeline above. `TABELLEN.md` then gets the section "Silhouette der Goldklassen im Vergleich zu den
-   gefundenen Clustern", and the H2 slide (slide 16) shows a "Maßstab" line with the gold values (SVD 50).
-3. Write the prose. Only now, from the real values:
-   - `docs/BERICHT.md` §3 (Evaluation): one sentence on the method (gold labels as the clustering, over all texts).
-   - `docs/BERICHT.md` §4.3 (H2): compare the gold-class Silhouette with the DBSCAN/OPTICS Silhouette
-     (e.g. OPTICS 0.93 at 98.7 % noise against the gold classes).
-   - `docs/MANUSKRIPT.md` slide 16: **at most one sentence (~15 s)**. Slide 16 is 2:00 at ~98 words/min and
-     must not grow, otherwise the 35:00 plan breaks. If needed, shorten elsewhere on slide 16.
-   - `docs/FRAGEN_UND_ANTWORTEN.md`: a new question, e.g. "Wie gut sind die echten Klassen nach der Silhouette?"
-   - optionally `README.md`, H2 row of the results table.
-4. Check every new number against `results/`, rebuild the deck, and look at slides 16, 25 and 26 in PowerPoint.
+**A1 – Silhouette of the gold classes (done 06.12.2026 on the Windows laptop):** `results/gold_silhouette.csv`
+computed with `--gold-silhouette-only` (`summary.csv` unchanged), section in `TABELLEN.md`, "Maßstab" line on slide 16.
+Prose added in `BERICHT.md` §3 and §4.3, one sentence on slide 16 of `MANUSKRIPT.md` (the sentence on news/IMDB AMI
+near zero was removed there in exchange, so slide 16 stays at 195 words / 2:00), new question 22 in
+`FRAGEN_UND_ANTWORTEN.md` (old 22–32 are now 23–33). Deck fixes at the same time: slide 9 axes (y in steps of 0.1,
+x labels no longer wrap), `fmt` in `build_deck.js` prints the typographic minus "−".
+Slides 9, 11, 12, 16, 25 and 26 were exported from PowerPoint and checked visually: no overflowing text.
 
 ### Open, not urgent
 
-- **Visual check of the deck:** after the last changes the pptx was not opened in PowerPoint (only a geometry
-  check). Look at slides 9, 11, 12, 16, 25 and 26 for overflowing text.
+- **README.md:** the H2 row of the results table could mention the gold-class Silhouette (optional).
 - **Seminar name:** the course page says "Masterseminar", the topics page "Hauptseminar"; our documents use
   "Hauptseminar". Ask the professor which name goes on the title slide.
 - Expect a question about 10,000 texts per corpus instead of the full corpus (justified under Grenzen and in FRAGEN #11).

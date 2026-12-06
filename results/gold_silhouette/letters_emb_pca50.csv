@@ -1,0 +1,3 @@
+corpus,representation,label,n_classes,silhouette_gold
+letters,emb_pca50,author,7,0.1092972680926323
+letters,emb_pca50,lang,6,0.14484113454818726

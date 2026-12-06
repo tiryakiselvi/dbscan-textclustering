@@ -35,7 +35,8 @@ pres.title = "DBSCAN auf Texten";
 
 // ---------- Hilfsfunktionen für Zahlen ----------
 const isNum = (x) => typeof x === "number" && isFinite(x);
-const fmt = (x, d = 2) => (isNum(x) ? x.toFixed(d).replace(/^-(0[.,]0+)$/, "$1").replace(".", ",") : "–");
+// typografisches Minus (U+2212) wie im Bericht; „-0,00“ wird zu „0,00“
+const fmt = (x, d = 2) => (isNum(x) ? x.toFixed(d).replace(/^-(0[.,]0+)$/, "$1").replace(".", ",").replace(/^-/, "−") : "–");
 const pct = (x, d = 1) => (isNum(x) ? (x * 100).toFixed(d).replace(".", ",") + " %" : "–");
 const fmtInt = (x) => x.toLocaleString("de-DE");
 const C_ = (c) => D.corpora[c];
@@ -230,13 +231,15 @@ section("DBSCAN und OPTICS");
 }
 {
   const sv = ILL.tfidf_svd50, n = sv.kdist.length;
-  // nur den ersten Punkt nach jedem Vielfachen von 2000 Texten beschriften
-  const pos = sv.kdist.map((_, i) => Math.round(i * 9999 / (n - 1)));
-  const labels = pos.map((p, i) => (i === 0 || Math.floor(p / 2000) > Math.floor(pos[i - 1] / 2000)) ? fmtInt(Math.floor(p / 2000) * 2000) : "");
+  // jeden step-ten Punkt beschriften (auf Tausend gerundete Textposition); PowerPoint gibt
+  // einer Beschriftung dann die Breite von step Kategorien, sodass „2.000“ nicht umbricht
+  const step = Math.round((n - 1) / 5);
+  const labels = sv.kdist.map((_, i) => fmtInt(Math.round(i * 9999 / (n - 1) / 1000) * 1000));
   const s = content("ε wählen: der k-Distanz-Graph");
   s.addChart(pres.charts.LINE, [{ name: "k-Distanz (k = 10)", labels, values: sv.kdist }, { name: `Knick: ε = ${fmt(sv.knee, 3)}`, labels, values: sv.kdist.map(() => +sv.knee.toFixed(4)) }],
-    { x: 0.4, y: 1.0, w: 5.9, h: 4.9, ...AX, chartColors: [INK, GREEN], lineSize: 2, lineDataSymbol: "none", catAxisLabelFrequency: 1, catAxisMajorTickMark: "none", showLegend: true, legendPos: "b",
-      showValAxisTitle: true, valAxisTitle: "Kosinusdistanz zum 10. Nachbarn", showCatAxisTitle: true, catAxisTitle: "Texte, sortiert", valAxisLabelFormatCode: "0.0", objectName: "k-Distanz-Graph Briefe" });
+    { x: 0.4, y: 1.0, w: 5.9, h: 4.9, ...AX, chartColors: [INK, GREEN], lineSize: 2, lineDataSymbol: "none", catAxisLabelFrequency: step, catAxisMajorTickMark: "none", showLegend: true, legendPos: "b",
+      showValAxisTitle: true, valAxisTitle: "Kosinusdistanz zum 10. Nachbarn", showCatAxisTitle: true, catAxisTitle: "Texte, sortiert",
+      valAxisMinVal: 0, valAxisMaxVal: 0.5, valAxisMajorUnit: 0.1, valAxisLabelFormatCode: "0.0", objectName: "k-Distanz-Graph Briefe" });
   bullets(s, [[B("MinPts: "), N("Wir testen 5, 10, 20. Ester et al.: 4 für 2D; die Faustregel ≥ Dimension + 1 ergäbe bei 50 bzw. 768 Dim. 51 bzw. 769.")], [B("Regel 1: "), N("ε am Knick der sortierten k-Distanzen")],
               [B("Regel 2: "), N("größtes ε, bei dem kein Cluster > 50 % der Texte hat (eigene Setzung)")]], { x: 6.5, y: 1.2, w: 3.1, h: 4.6, fontSize: 14 });
   source(s, "Eigene Berechnung: 10.000 Briefsegmente, TF-IDF + SVD (50 Dim.), MinPts = 10; Ester et al. (1996); Schubert et al. (2017).");

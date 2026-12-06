@@ -1,0 +1,17 @@
+corpus,representation,label,n_classes,silhouette_gold
+imdb,emb,sentiment,2,0.0832570642232894
+imdb,emb_pca50,sentiment,2,0.1838770508766174
+imdb,tfidf,sentiment,2,0.0015600719005906
+imdb,tfidf_svd50,sentiment,2,0.0410937365932268
+letters,emb,author,7,0.0471794232726097
+letters,emb,lang,6,0.0775215178728103
+letters,emb_pca50,author,7,0.1092972680926323
+letters,emb_pca50,lang,6,0.1448411345481872
+letters,tfidf,author,7,0.0133448972890737
+letters,tfidf,lang,6,0.0412169251795153
+letters,tfidf_svd50,author,7,0.1367927652694395
+letters,tfidf_svd50,lang,6,0.436255190999089
+news,emb,category,34,0.003611454507336
+news,emb_pca50,category,34,0.0024970108643174
+news,tfidf,category,34,-0.0011832689215534
+news,tfidf_svd50,category,34,-0.0408086845502621

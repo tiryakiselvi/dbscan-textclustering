@@ -1,0 +1,3 @@
+corpus,representation,label,n_classes,silhouette_gold
+letters,tfidf_svd50,author,7,0.1367927652694395
+letters,tfidf_svd50,lang,6,0.43625519099908905

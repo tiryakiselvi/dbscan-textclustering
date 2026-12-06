@@ -93,6 +93,29 @@ Spearman-Rangkorrelation über die ε-Werte mit mindestens zwei Clustern.
 | IMDB | e5-Embeddings | 5 | -0,70 | 1,00 |
 | IMDB | e5 + PCA 50 | 16 | 0,93 | 0,96 |
 
+## Silhouette der Goldklassen im Vergleich zu den gefundenen Clustern
+
+Silhouette der Goldklassen: `silhouette_score(D, y, metric="precomputed")` mit den Goldlabels als Clustering, über alle 10.000 Texte (Kosinusdistanz). DBSCAN und K-Means wie oben: Silhouette nur über geclusterte Texte, Rauschanteil in Klammern.
+
+| Korpus | Repräsentation | Goldlabel | Klassen | Silhouette Goldklassen | DBSCAN, Knick-ε | DBSCAN, Regel ≤ 50 % | K-Means (Oracle-k) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Briefe | TF-IDF | Autor | 7 | **0,013** | – (0,0 %) | -0,02 (49,3 %) | – |
+| Briefe | TF-IDF | Sprache | 6 | **0,041** | – (0,0 %) | -0,02 (49,3 %) | – |
+| Briefe | TF-IDF + SVD 50 | Autor | 7 | **0,137** | 0,35 (1,2 %) | 0,27 (2,6 %) | 0,22 |
+| Briefe | TF-IDF + SVD 50 | Sprache | 6 | **0,436** | 0,35 (1,2 %) | 0,27 (2,6 %) | 0,22 |
+| Briefe | e5-Embeddings | Autor | 7 | **0,047** | – (0,6 %) | 0,09 (50,6 %) | 0,04 |
+| Briefe | e5-Embeddings | Sprache | 6 | **0,078** | – (0,6 %) | 0,09 (50,6 %) | 0,04 |
+| Briefe | e5 + PCA 50 | Autor | 7 | **0,109** | – (0,2 %) | -0,11 (50,2 %) | 0,15 |
+| Briefe | e5 + PCA 50 | Sprache | 6 | **0,145** | – (0,2 %) | -0,11 (50,2 %) | 0,15 |
+| Huffington Post | TF-IDF | Kategorie | 34 | **-0,001** | – (0,0 %) | -0,02 (52,2 %) | – |
+| Huffington Post | TF-IDF + SVD 50 | Kategorie | 34 | **-0,041** | – (0,2 %) | -0,06 (51,8 %) | 0,14 |
+| Huffington Post | e5-Embeddings | Kategorie | 34 | **0,004** | – (0,3 %) | 0,05 (50,0 %) | 0,02 |
+| Huffington Post | e5 + PCA 50 | Kategorie | 34 | **0,002** | – (0,1 %) | -0,25 (53,4 %) | 0,09 |
+| IMDB | TF-IDF | Sentiment | 2 | **0,002** | – (0,0 %) | -0,01 (52,1 %) | – |
+| IMDB | TF-IDF + SVD 50 | Sentiment | 2 | **0,041** | – (0,6 %) | 0,09 (51,6 %) | 0,07 |
+| IMDB | e5-Embeddings | Sentiment | 2 | **0,083** | – (1,1 %) | 0,11 (59,7 %) | 0,09 |
+| IMDB | e5 + PCA 50 | Sentiment | 2 | **0,184** | – (0,1 %) | -0,12 (56,1 %) | 0,21 |
+
 ## Stabilität von DBSCAN (5 Teilstichproben à 80 %)
 
 ARI zwischen dem Lauf auf der Teilstichprobe und dem vollen Lauf, auf denselben Texten.

@@ -1,0 +1,2 @@
+corpus,representation,label,n_classes,silhouette_gold
+imdb,emb_pca50,sentiment,2,0.18387705087661743

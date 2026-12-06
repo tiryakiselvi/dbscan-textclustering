@@ -1,0 +1,2 @@
+corpus,representation,label,n_classes,silhouette_gold
+news,tfidf_svd50,category,34,-0.040808684550262125

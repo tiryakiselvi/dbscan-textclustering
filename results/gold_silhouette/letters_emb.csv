@@ -1,0 +1,3 @@
+corpus,representation,label,n_classes,silhouette_gold
+letters,emb,author,7,0.04717942327260971
+letters,emb,lang,6,0.07752151787281036
